@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, useGSAP, MQ } from "./gsap";
 import { BIZ, LINKS, NAV } from "../_lib/site";
-import { Mark } from "./ui";
+import { Facebook, Google, Logo } from "./ui";
 
 /** Footer with a giant wordmark "mowed" into stripes that shift as it scrolls in. */
 export function Footer() {
@@ -36,13 +36,18 @@ export function Footer() {
     <footer ref={root} className="relative z-10 overflow-hidden bg-forest px-6 pt-20 text-cream sm:px-12 lg:px-16">
       <div className="grid gap-10 border-t border-cream/10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
-          <div className="flex items-center gap-3">
-            <Mark className="size-10" />
-            <p className="text-lg font-semibold tracking-tight">{BIZ.name}</p>
-          </div>
-          <p className="mt-4 max-w-sm text-[15px] leading-snug text-cream/60">
-            Lawn care from spring to fall and snow removal all winter, for homes and small businesses in {BIZ.region}.
+          <Logo light className="w-[150px]" />
+          <p className="mt-5 max-w-sm text-[15px] leading-snug text-cream/60">
+            Mowing through the season and plowing through the winter across {BIZ.region}. Family-run by {BIZ.owners}.
           </p>
+          <div className="mt-6 flex gap-2">
+            <a href={LINKS.facebook} target="_blank" rel="noreferrer" aria-label="A2Z on Facebook" className="grid size-11 place-items-center rounded-full bg-white/8 text-cream transition-colors hover:bg-lawn hover:text-forest">
+              <Facebook className="size-5" />
+            </a>
+            <a href={LINKS.google} target="_blank" rel="noreferrer" aria-label="A2Z on Google" className="grid size-11 place-items-center rounded-full bg-white/8 text-cream transition-colors hover:bg-lawn hover:text-forest">
+              <Google className="size-5" />
+            </a>
+          </div>
         </div>
         <div>
           <p className="eyebrow text-cream/45">Explore</p>
@@ -65,8 +70,13 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href={LINKS.email} className="text-cream/80 transition-colors hover:text-lawn">
-                {BIZ.email}
+              <a href={LINKS.sms} className="text-cream/80 transition-colors hover:text-lawn">
+                Send a text
+              </a>
+            </li>
+            <li>
+              <a href={LINKS.google} target="_blank" rel="noreferrer" className="text-cream/80 transition-colors hover:text-lawn">
+                Reviews on Google
               </a>
             </li>
             <li>
@@ -92,9 +102,9 @@ export function Footer() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-cream/10 py-6 text-xs text-cream/45">
         <p>
-          © <span ref={year} /> {BIZ.name}. {BIZ.state}.
+          © <span ref={year} /> {BIZ.legal}. {BIZ.city}, {BIZ.state}.
         </p>
-        <p>Mowing · Trimming · Cleanups · Plowing · Salting</p>
+        <p>Mowing · Trimming · Mulch · Landscaping · Plowing · Salting</p>
       </div>
     </footer>
   );

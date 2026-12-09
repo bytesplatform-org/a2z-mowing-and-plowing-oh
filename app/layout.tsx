@@ -10,8 +10,8 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"] });
 
 export const metadata: Metadata = {
-  title: `${BIZ.name} | Lawn Care & Snow Removal in ${BIZ.region}`,
-  description: `Mowing, trimming and seasonal cleanups from spring to fall. Snow plowing, salting and shoveling all winter. One local crew in ${BIZ.region}, ${BIZ.state}. Free estimates.`,
+  title: `${BIZ.name} | ${BIZ.city} OH Lawn Care and Snow Removal`,
+  description: `Family-run lawn, landscaping and snow business in ${BIZ.city}, ${BIZ.state}. Residential and commercial mowing, trimming, edging, mulch and landscaping, plus snow plowing and salting across Nelsonville, Athens and Logan. Call ${BIZ.phone}.`,
 };
 
 export const viewport: Viewport = {

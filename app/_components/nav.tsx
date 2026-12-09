@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MQ } from "./gsap";
 import { afterIntro } from "../_lib/intro";
 import { BIZ, LINKS, NAV } from "../_lib/site";
-import { ArrowUpRight, Mark, Phone } from "./ui";
+import { ArrowUpRight, Logo, Phone } from "./ui";
 
 /**
  * Three floating pills (mark, links, quote) in the style of the references.
@@ -44,10 +44,10 @@ export function Nav() {
   return (
     <header ref={root} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav className="flex items-center justify-between gap-3" aria-label="Main">
-        <a data-pill href="#top" className="flex h-12 items-center gap-2.5 rounded-full bg-paper/95 pr-5 pl-1.5 text-forest shadow-[0_8px_30px_-12px_rgba(0,0,0,.35)] backdrop-blur" aria-label={`${BIZ.name}, back to top`}>
-          <Mark className="size-9" />
+        <a data-pill href="#top" className="flex h-12 items-center gap-2 rounded-full bg-paper/95 pr-5 pl-2 text-forest shadow-[0_8px_30px_-12px_rgba(0,0,0,.35)] backdrop-blur" aria-label={`${BIZ.name}, back to top`}>
+          <Logo className="w-[58px]" preload />
           <span className="text-[15px] leading-none font-semibold tracking-tight">
-            A2Z <span className="font-normal text-forest/55">Mowing &amp; Plowing</span>
+            A2Z <span className="hidden font-normal text-forest/55 sm:inline">Mowing &amp; Plowing</span>
           </span>
         </a>
 

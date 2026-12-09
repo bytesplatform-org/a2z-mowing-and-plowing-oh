@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MQ } from "./gsap";
 import { SERVICES, type Service } from "../_lib/site";
@@ -14,20 +15,21 @@ function Card({ s, n }: { s: Service; n: number }) {
     <article
       data-card
       data-cursor={w ? "Winter" : "Summer"}
-      className={`group relative flex h-[min(68svh,520px)] w-[min(82vw,360px)] shrink-0 flex-col overflow-hidden rounded-[30px] p-3 ${w ? "bg-dusk text-frost" : "bg-pine text-cream"}`}
+      className={`group relative flex h-[min(70svh,540px)] w-[min(82vw,360px)] shrink-0 flex-col overflow-hidden rounded-[30px] p-3 ${w ? "bg-dusk text-frost" : "bg-pine text-cream"}`}
     >
-      <div className={`relative flex-1 overflow-hidden rounded-[22px] ${w ? "bg-[#22385f]" : "bg-lawn text-forest"}`}>
-        <div className={`absolute inset-0 ${w ? "bg-[radial-gradient(circle,rgba(255,255,255,.55)_1.2px,transparent_1.6px)] bg-[length:22px_22px] opacity-50" : "stripes opacity-80"}`} />
-        <div data-art className="absolute inset-0 grid place-items-center">
-          <span className={`grid size-[46%] max-w-40 place-items-center rounded-full transition-transform duration-700 ease-out-expo group-hover:scale-110 group-hover:-rotate-6 ${w ? "bg-frost text-night" : "bg-forest text-lawn"}`}>
-            <ServiceIcon name={s.icon} className="size-1/2" />
-          </span>
+      <div className="relative flex-1 overflow-hidden rounded-[22px] bg-black/20">
+        <div data-art className="absolute inset-y-0 -inset-x-[18%]">
+          <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 640px) 440px, 100vw" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
         </div>
-        <span className={`absolute top-4 left-4 font-mono text-xs ${w ? "text-frost/70" : "text-forest/70"}`}>{String(n).padStart(2, "0")}</span>
-        <span className={`eyebrow absolute top-3 right-3 rounded-full px-3 py-1.5 ${w ? "bg-night/60 text-frost" : "bg-forest/10 text-forest"}`}>{s.season}</span>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/25" />
+        <span className="absolute top-4 left-4 font-mono text-xs text-white/85">{String(n).padStart(2, "0")}</span>
+        <span className="eyebrow absolute top-3 right-3 rounded-full bg-black/35 px-3 py-1.5 text-white backdrop-blur">{s.who}</span>
+        <span className={`absolute bottom-3 left-3 grid size-12 place-items-center rounded-full transition-transform duration-700 ease-out-expo group-hover:-rotate-12 ${w ? "bg-frost text-night" : "bg-lawn text-forest"}`}>
+          <ServiceIcon name={s.icon} className="size-6" />
+        </span>
       </div>
       <div className="px-3 pt-5 pb-3">
-        <h3 className="text-2xl font-semibold tracking-tight">{s.title}</h3>
+        <h3 className="text-[1.4rem] leading-tight font-semibold tracking-tight">{s.title}</h3>
         <p className={`mt-2 text-[15px] leading-snug ${w ? "text-frost/70" : "text-cream/70"}`}>{s.blurb}</p>
       </div>
     </article>
@@ -92,7 +94,7 @@ export function Services() {
             },
           );
           const art = card.querySelector("[data-art]");
-          if (art) gsap.fromTo(art, { xPercent: 18 }, { xPercent: -18, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tl, start: "left right", end: "right left", scrub: true } });
+          if (art) gsap.fromTo(art, { xPercent: 9 }, { xPercent: -9, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tl, start: "left right", end: "right left", scrub: true } });
         });
 
         gsap.from(divider.querySelectorAll("[data-flake]"), {
@@ -167,20 +169,20 @@ export function Services() {
 
             <div
               data-divider
-              className="relative flex h-[min(68svh,520px)] w-[min(86vw,520px)] shrink-0 flex-col justify-between overflow-hidden rounded-[30px] bg-frost p-8 text-night"
+              className="relative flex h-[min(70svh,540px)] w-[min(86vw,520px)] shrink-0 flex-col justify-between overflow-hidden rounded-[30px] bg-frost p-8 text-night"
             >
               {Array.from({ length: 9 }, (_, i) => (
                 <span key={i} data-flake className="absolute text-night/25" style={{ left: `${(i * 37) % 90}%`, top: `${(i * 53) % 80}%` }}>
                   <Flake className="size-6" />
                 </span>
               ))}
-              <p className="eyebrow relative">Late November</p>
+              <p className="eyebrow relative">When the weather turns</p>
               <p className="display relative text-[clamp(2.6rem,5vw,4.4rem)]">
                 Then the
                 <br />
                 snow comes.
               </p>
-              <p className="relative max-w-xs text-[15px] leading-snug text-night/70">Same crew, same number. The mowers go in the shed and the plows go on the trucks.</p>
+              <p className="relative max-w-xs text-[15px] leading-snug text-night/70">Same brothers, same number. The mowers go on the trailer and the plows go on the trucks, for lots, drive aisles and driveways.</p>
             </div>
 
             {winter.map((s, i) => (

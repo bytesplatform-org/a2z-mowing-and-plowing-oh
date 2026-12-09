@@ -1,34 +1,30 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP, MQ } from "./gsap";
-import { PROMISES } from "../_lib/site";
-import { Eyebrow, Flake, ServiceIcon, Sun } from "./ui";
+import { PHOTOS, PROMISES, type Photo } from "../_lib/site";
+import { Eyebrow, ServiceIcon } from "./ui";
 
-type Part = string | { pill: "mower" | "plow" | "sun" | "flake" };
+type Part = string | { pill: "mower" | "plow" } | { photo: Photo; pos?: string };
 
+// the client's own about-us copy, with photos and icons set into the sentence
 const TEXT: Part[] = [
-  "We're the local crew that keeps lawns",
+  "We're A2Z, brothers Alec and Zach Taylor",
+  { photo: PHOTOS.brothers, pos: "50% 25%" },
+  "out of Nelsonville. We cut grass all summer",
   { pill: "mower" },
-  "sharp from April to October, and driveways",
+  "and push snow all winter",
   { pill: "plow" },
-  "clear from the first snow",
-  { pill: "flake" },
-  "to the last. One number to call,",
-  { pill: "sun" },
-  "A to Z.",
+  "and we treat every property on our route",
+  { photo: PHOTOS.houseStripes, pos: "50% 60%" },
+  "like it's our own.",
 ];
-
-const PILL_STYLE = {
-  mower: "bg-lawn text-forest",
-  plow: "bg-night text-frost",
-  sun: "bg-amber text-forest",
-  flake: "bg-frost text-night",
-};
 
 /**
  * First opaque panel. It rises over the mowed lawn, growing from a card to
- * full width, while the statement fills in word by word as you scroll.
+ * full width, while the statement fills in word by word as you scroll and the
+ * crew photo opens up beside the promises.
  */
 export function Statement() {
   const root = useRef<HTMLElement>(null);
@@ -36,6 +32,7 @@ export function Statement() {
   useGSAP(
     () => {
       const el = root.current!;
+      const q = gsap.utils.selector(el);
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
         gsap.fromTo(
@@ -43,24 +40,18 @@ export function Statement() {
           { scale: 0.86, borderRadius: 80, y: 60 },
           { scale: 1, borderRadius: 40, y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 15%", scrub: true } },
         );
+        const text = q("[data-text]")[0];
+        gsap.fromTo(q("[data-w]"), { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: text, start: "top 80%", end: "bottom 45%", scrub: true } });
         gsap.fromTo(
-          el.querySelectorAll("[data-w]"),
-          { opacity: 0.14 },
-          { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el.querySelector("[data-text]"), start: "top 80%", end: "bottom 45%", scrub: true } },
+          q("[data-pill]"),
+          { scale: 0, rotate: -30 },
+          { scale: 1, rotate: 0, ease: "back.out(2)", stagger: 0.3, scrollTrigger: { trigger: text, start: "top 75%", end: "bottom 50%", scrub: true } },
         );
-        gsap.fromTo(
-          el.querySelectorAll("[data-pill]"),
-          { scale: 0, rotate: -40 },
-          { scale: 1, rotate: 0, ease: "back.out(2)", stagger: 0.25, scrollTrigger: { trigger: el.querySelector("[data-text]"), start: "top 75%", end: "bottom 50%", scrub: true } },
-        );
-        gsap.from(el.querySelectorAll("[data-promise]"), {
-          y: 50,
-          autoAlpha: 0,
-          stagger: 0.08,
-          duration: 1.1,
-          ease: "expo.out",
-          scrollTrigger: { trigger: el.querySelector("[data-promises]"), start: "top 85%" },
-        });
+        // crew photo: opens from a thin slit, then drifts inside its frame
+        const frame = q("[data-crew]")[0];
+        gsap.fromTo(frame, { clipPath: "inset(45% 35% 45% 35% round 200px)" }, { clipPath: "inset(0% 0% 0% 0% round 32px)", ease: "none", scrollTrigger: { trigger: frame, start: "top 95%", end: "center 55%", scrub: true } });
+        gsap.fromTo(q("[data-crew] img"), { scale: 1.35, yPercent: -6 }, { scale: 1.05, yPercent: 6, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } });
+        gsap.from(q("[data-promise]"), { y: 50, autoAlpha: 0, stagger: 0.08, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: q("[data-promises]")[0], start: "top 85%" } });
       });
     },
     { scope: root },
@@ -69,37 +60,51 @@ export function Statement() {
   let wordIndex = 0;
 
   return (
-    <section ref={root} className="relative z-10 -mt-[100svh] origin-top rounded-t-[40px] bg-cream px-6 pt-28 pb-24 sm:px-12 lg:px-16 lg:pt-36" aria-labelledby="statement-title">
-      <Eyebrow className="text-forest/60">About A2Z</Eyebrow>
-      <h2 id="statement-title" className="sr-only">
-        About A2Z
-      </h2>
-      <p data-text className="mt-8 max-w-[22ch] text-[clamp(2rem,4.6vw,4.6rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-forest">
+    <section ref={root} id="about" className="relative z-10 -mt-[100svh] origin-top rounded-t-[40px] bg-cream px-6 pt-28 pb-24 sm:px-12 lg:px-16 lg:pt-36" aria-labelledby="statement-title">
+      <Eyebrow className="text-forest/60">
+        <span id="statement-title">Two brothers, two seasons</span>
+      </Eyebrow>
+      <p data-text className="mt-8 max-w-[24ch] text-[clamp(2rem,4.6vw,4.6rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-forest">
         {TEXT.map((part, i) => {
-          if (typeof part !== "string") {
-            const Icon = part.pill === "sun" ? Sun : part.pill === "flake" ? Flake : null;
+          if (typeof part === "string") {
+            return part.split(" ").map((w) => (
+              <span key={`${i}-${wordIndex++}`} data-w className="inline-block pr-[0.24em]">
+                {w}
+              </span>
+            ));
+          }
+          if ("photo" in part) {
             return (
-              <span key={i} data-pill className={`mx-[0.12em] inline-grid h-[0.92em] w-[1.6em] translate-y-[0.1em] place-items-center rounded-full align-baseline ${PILL_STYLE[part.pill]}`}>
-                {Icon ? <Icon className="size-[0.55em]" /> : <ServiceIcon name={part.pill as "mower" | "plow"} className="size-[0.6em]" />}
+              <span key={i} data-pill aria-hidden className="relative mr-[0.24em] inline-block h-[0.92em] w-[1.9em] translate-y-[0.12em] overflow-hidden rounded-full align-baseline ring-2 ring-cream">
+                <Image src={part.photo.src} alt="" fill sizes="160px" className="object-cover" style={{ objectPosition: part.pos }} />
               </span>
             );
           }
-          return part.split(" ").map((w) => (
-            <span key={`${i}-${wordIndex++}`} data-w className="inline-block pr-[0.24em]">
-              {w}
+          return (
+            <span key={i} data-pill aria-hidden className={`mr-[0.24em] inline-grid h-[0.92em] w-[1.6em] translate-y-[0.1em] place-items-center rounded-full align-baseline ${part.pill === "mower" ? "bg-lawn text-forest" : "bg-night text-frost"}`}>
+              <ServiceIcon name={part.pill} className="size-[0.6em]" />
             </span>
-          ));
+          );
         })}
       </p>
 
-      <div data-promises className="mt-20 grid gap-px overflow-hidden rounded-[28px] bg-forest/10 sm:grid-cols-2 lg:grid-cols-4">
-        {PROMISES.map((p, i) => (
-          <div key={p.title} data-promise className="bg-cream p-6 lg:p-7">
-            <p className="font-mono text-xs text-forest/45">0{i + 1}</p>
-            <p className="mt-8 text-xl font-semibold tracking-tight text-forest">{p.title}</p>
-            <p className="mt-2 text-[15px] leading-snug text-forest/65">{p.body}</p>
+      <div className="mt-20 grid gap-4 lg:grid-cols-[1.1fr_1fr]">
+        <div data-crew className="relative min-h-[360px] overflow-hidden rounded-[32px] bg-forest lg:min-h-0">
+          <Image src={PHOTOS.team.src} alt={PHOTOS.team.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 pt-20 text-cream">
+            <p className="eyebrow text-lawn">The crew</p>
+            <p className="mt-2 max-w-sm text-lg leading-snug font-medium">Family-run out of Nelsonville, on the route all twelve months.</p>
           </div>
-        ))}
+        </div>
+        <div data-promises className="grid gap-px overflow-hidden rounded-[32px] bg-forest/10 sm:grid-cols-2">
+          {PROMISES.map((p, i) => (
+            <div key={p.title} data-promise className="bg-cream p-6 lg:p-7">
+              <p className="font-mono text-xs text-forest/45">0{i + 1}</p>
+              <p className="mt-8 text-xl font-semibold tracking-tight text-forest">{p.title}</p>
+              <p className="mt-2 text-[15px] leading-snug text-forest/65">{p.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

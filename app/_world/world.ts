@@ -141,10 +141,10 @@ function lambert(hex: string, extra: THREE.MeshLambertMaterialParameters = {}) {
   return new THREE.MeshLambertMaterial({ color: hex, ...extra });
 }
 
-/** A chunky ride-on mower in brand orange. Forward is +z. */
+/** A chunky zero-turn style mower in the crew's red. Forward is +z. */
 function buildMower() {
   const g = new THREE.Group();
-  const orange = lambert("#ff8a1f");
+  const orange = lambert("#d81e26");
   const dark = lambert("#1c2420");
   const tyre = lambert("#121212");
   const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number) => {
@@ -174,13 +174,13 @@ function buildMower() {
   return g;
 }
 
-/** A pickup with an amber plow blade and a strobe on the cab. Forward is +z. */
+/** The red pickup from the logo, with a steel plow blade and an amber strobe. Forward is +z. */
 function buildTruck() {
   const g = new THREE.Group();
-  const body = lambert("#e9ece8");
+  const body = lambert("#c8161e");
   const dark = lambert("#1d2622");
   const tyre = lambert("#101010");
-  const blade = lambert("#ffb000");
+  const blade = lambert("#d9dde0");
   const glass = lambert("#25384f");
   const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number) => {
     const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);

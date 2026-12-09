@@ -2,12 +2,11 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, MQ } from "./gsap";
-import { AREAS, BIZ, LINKS } from "../_lib/site";
-import { CTA, Eyebrow, Pin } from "./ui";
+import { AREAS, BIZ, LINKS, TOWNS } from "../_lib/site";
+import { CTA, Eyebrow, Google, Pin } from "./ui";
 
-// where each town sits on the radar (angle in degrees, ring 0..1)
-const PLACES = [[-35, 0.82], [25, 0.5], [95, 0.78], [150, 0.42], [200, 0.84], [245, 0.58], [300, 0.36], [335, 0.66]];
-const SPOTS = AREAS.map((name, i) => ({ name, a: PLACES[i % PLACES.length][0], r: PLACES[i % PLACES.length][1] }));
+// where each town sits on the radar, roughly by real bearing from Nelsonville
+const SPOTS = AREAS.map((a) => ({ name: a.name, a: a.angle, r: a.r }));
 
 /**
  * Service area: a radar sweeping over the towns we cover, and two rows of
@@ -64,26 +63,29 @@ export function Area() {
         <div>
           <Eyebrow className="text-lawn">Service area</Eyebrow>
           <h2 id="area-title" className="display mt-5 text-[clamp(2.8rem,6vw,6rem)]">
-            Close to home in {BIZ.region}.
+            Based in {BIZ.city}. Working the hills around it.
           </h2>
           <p className="mt-6 max-w-md text-[17px] leading-snug text-cream/70">
-            We keep our routes tight so the crew is never far away, which is how the plow gets to you early on a snow day. Not sure you&apos;re in range? Text us your address.
+            We work out of Nelsonville and cover Athens, The Plains, Glouster, Chauncey, Hemlock, Buchtel and Logan. If you&apos;re near one of those and not sure whether you&apos;re in range, call and ask.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <CTA href={LINKS.sms}>Text your address</CTA>
-            <CTA href="#quote" variant="glass" icon={false}>
-              Request a quote
-            </CTA>
+            <CTA href={LINKS.phone}>{`Call ${BIZ.phone}`}</CTA>
+            <a href={LINKS.google} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-white/10 px-5 text-[15px] font-medium text-white ring-1 ring-white/20 transition-colors hover:bg-white/20">
+              <Google className="size-4" /> Find us on Google
+            </a>
           </div>
         </div>
 
-        <div data-radar className="relative mx-auto aspect-square w-full max-w-[520px]" aria-label={`Towns we serve: ${AREAS.join(", ")}`} role="img">
+        <div data-radar className="relative mx-auto aspect-square w-full max-w-[520px]" aria-label={`Towns we serve: ${TOWNS.join(", ")}`} role="img">
           {[1, 0.75, 0.5, 0.25].map((s) => (
             <div key={s} className="absolute rounded-full ring-1 ring-cream/12" style={{ inset: `${(1 - s) * 50}%` }} />
           ))}
           <div className="absolute inset-0 rounded-full motion-safe:animate-[spin_6s_linear_infinite] bg-[conic-gradient(from_0deg,rgba(143,209,74,.45),transparent_22%)]" />
-          <div className="absolute top-1/2 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-lawn text-forest shadow-[0_0_0_10px_rgba(143,209,74,.15)]">
-            <Pin className="size-6" />
+          <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
+            <span className="grid size-14 place-items-center rounded-full bg-lawn text-forest shadow-[0_0_0_10px_rgba(143,209,74,.15)]">
+              <Pin className="size-6" />
+            </span>
+            <span className="absolute top-full mt-2 rounded-full bg-lawn px-3 py-1 text-xs font-semibold whitespace-nowrap text-forest">{BIZ.city} · home base</span>
           </div>
           {SPOTS.map((s) => {
             const rad = (s.a * Math.PI) / 180;
@@ -108,7 +110,7 @@ export function Area() {
             <div data-row className="inline-flex w-max">
               {[0, 1].map((dup) => (
                 <span key={dup} className="display flex items-center text-[clamp(3.6rem,10vw,9.5rem)] leading-[1.05]">
-                  {(r ? [...AREAS].reverse() : AREAS).map((a) => (
+                  {(r ? [...TOWNS].reverse() : TOWNS).map((a) => (
                     <span key={a} className="flex items-center">
                       <span className={r ? "text-lawn" : "outline-type text-cream/70"}>{a}</span>
                       <span className="mx-[0.35em] inline-block size-[0.18em] rounded-full bg-current text-lawn" />

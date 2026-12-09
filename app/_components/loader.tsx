@@ -6,7 +6,7 @@ import { setScrollLocked } from "./smooth-scroll";
 import { finishIntro } from "../_lib/intro";
 import { world } from "../_world/store";
 import { BIZ } from "../_lib/site";
-import { Mark } from "./ui";
+import { Logo } from "./ui";
 
 const STRIPES = 9;
 
@@ -69,12 +69,9 @@ export function Loader() {
       </div>
       <div data-center className="absolute inset-0 grid place-items-center text-cream">
         <div className="flex w-[min(78vw,420px)] flex-col items-center">
-          <Mark className="mb-6 size-14" />
-          <p data-word className="display line-mask flex gap-[0.2em] text-[clamp(3rem,9vw,5.5rem)]">
-            <span className="block">A2Z</span>
-          </p>
-          <p data-word className="line-mask mt-1 text-sm tracking-tight text-cream/75">
-            <span className="block">Mowing &amp; Plowing · {BIZ.state}</span>
+          <Logo light preload className="mark-in mb-4 w-[min(60vw,260px)] drop-shadow-[0_10px_30px_rgba(0,0,0,.35)]" />
+          <p data-word className="line-mask text-sm tracking-tight text-cream/80">
+            <span className="block">Family-run in {BIZ.city}, {BIZ.state}</span>
           </p>
           <div data-meta className="mt-10 w-full">
             <div className="eyebrow flex justify-between text-cream/60">

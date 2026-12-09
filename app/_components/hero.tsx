@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, MQ } from "./gsap";
 import { afterIntro } from "../_lib/intro";
 import { world, setWindow } from "../_world/store";
-import { BIZ, LINKS } from "../_lib/site";
-import { ArrowUpRight, CTA, Flake, ServiceIcon, Sun } from "./ui";
+import { BIZ, LINKS, PHOTOS } from "../_lib/site";
+import { ArrowUpRight, CTA, ServiceIcon } from "./ui";
 
 const BADGE = "A TO Z · MOWING · PLOWING · ALL YEAR · ";
 
@@ -117,7 +118,7 @@ export function Hero() {
         <div data-copy className="absolute inset-x-0 top-[17%] z-20 px-6 sm:top-[19%] sm:px-12 lg:px-16">
           <p data-rise className="eyebrow mb-5 inline-flex items-center gap-2 rounded-full bg-paper/70 px-3 py-1.5 text-forest backdrop-blur">
             <span className="size-1.5 rounded-full bg-lawn" />
-            Lawn care &amp; snow removal · {BIZ.region}
+            Family-run · {BIZ.city}, {BIZ.state}
           </p>
           <h1 className="display text-[clamp(3.4rem,8.6vw,9rem)] text-forest">
             <span data-line className="line-mask block">
@@ -141,7 +142,7 @@ export function Hero() {
             </span>
           </h1>
           <p data-rise className="mt-6 max-w-[30rem] text-[17px] leading-snug text-forest/80">
-            Mowing, trimming and cleanups from spring to fall. Plowing, salting and shoveling when the snow comes. One local crew, all year.
+            Mowing all season, plowing all winter. Residential and commercial lawn care, mulch and landscaping, then snow plowing and salting for homes and businesses across {BIZ.region}.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <span data-rise>
@@ -157,27 +158,22 @@ export function Hero() {
           </div>
         </div>
 
-        {/* year-round card, top right */}
-        <div data-card className="absolute top-[17%] right-6 z-20 hidden w-60 rounded-[26px] bg-lawn p-5 text-forest lg:right-16 lg:block">
-          <div className="flex items-center justify-between">
-            <p className="display text-[3.4rem]">12/12</p>
-            <span className="flex -space-x-2">
-              <span className="grid size-9 place-items-center rounded-full bg-amber ring-2 ring-lawn">
-                <Sun className="size-4" />
-              </span>
-              <span className="grid size-9 place-items-center rounded-full bg-night text-frost ring-2 ring-lawn">
-                <Flake className="size-4" />
-              </span>
-            </span>
+        {/* the brothers, top right */}
+        <div data-card className="absolute top-[17%] right-6 z-20 hidden w-64 overflow-hidden rounded-[26px] bg-lawn text-forest lg:right-16 lg:block">
+          <div className="relative h-36">
+            <Image src={PHOTOS.brothers.src} alt={PHOTOS.brothers.alt} fill sizes="256px" className="object-cover object-[50%_22%]" />
           </div>
-          <p className="mt-2 text-sm leading-snug font-medium">Months a year we&apos;re working on your property.</p>
+          <div className="p-4">
+            <p className="text-lg leading-tight font-semibold tracking-tight">Two brothers, two seasons</p>
+            <p className="mt-1 text-[13px] leading-snug text-forest/75">{BIZ.owners} cut grass all summer and push snow all winter.</p>
+          </div>
         </div>
 
         {/* summer / winter cards */}
         <div className="absolute inset-x-5 bottom-6 z-20 grid gap-3 sm:inset-x-10 md:grid-cols-2 lg:right-auto lg:left-16 lg:w-[min(820px,60vw)]">
           {[
-            { season: "Spring → Fall", title: "Lawn care", body: "Mowing, edging, hedges, mulch and leaf cleanup.", icon: "mower" as const, dot: "bg-lawn text-forest" },
-            { season: "First snow → Thaw", title: "Snow removal", body: "Plowing, salting and hand-shoveled walks.", icon: "plow" as const, dot: "bg-night text-frost" },
+            { season: "Spring → Fall", title: "Lawn & landscaping", body: "Mowing, trimming, edging, mulch beds and landscaping.", photo: PHOTOS.lawnMailbox, icon: "mower" as const },
+            { season: "First snow → Thaw", title: "Snow & ice", body: "Plowing and salting for businesses and driveways.", photo: PHOTOS.truckSnowWide, icon: "plow" as const },
           ].map((c, i) => (
             <a
               key={c.title}
@@ -187,8 +183,11 @@ export function Hero() {
               className={`group relative ${i ? "hidden md:block" : ""}`}
             >
               <div className="bite flex items-center gap-4 rounded-[26px] bg-paper/95 p-3 pr-16 backdrop-blur [--bite:34px]">
-                <div className={`grid size-[84px] shrink-0 place-items-center rounded-[20px] ${c.dot} stripes`}>
-                  <ServiceIcon name={c.icon} className="size-10" />
+                <div className="relative size-[84px] shrink-0 overflow-hidden rounded-[20px]">
+                  <Image src={c.photo.src} alt="" fill sizes="84px" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-110" />
+                  <span className={`absolute bottom-1.5 left-1.5 grid size-7 place-items-center rounded-full ${i ? "bg-night text-frost" : "bg-lawn text-forest"}`}>
+                    <ServiceIcon name={c.icon} className="size-4" />
+                  </span>
                 </div>
                 <div>
                   <p className="eyebrow text-forest/50">{c.season}</p>

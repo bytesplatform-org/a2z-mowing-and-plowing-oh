@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
 import type { Service } from "../_lib/site";
 
@@ -137,24 +138,38 @@ export function ServiceIcon({ name, ...p }: IconProps & { name: Service["icon"] 
   return <svg {...base(p)}>{SERVICE_PATHS[name]}</svg>;
 }
 
-/** Placeholder mark: a disc split between lawn and winter night. TODO(client): swap for the real logo. */
-export function Mark({ className = "" }: { className?: string }) {
+/** The client's logo: red plow truck and zero-turn mower. `light` is the white version for dark backgrounds. */
+export function Logo({ light = false, className = "", preload = false }: { light?: boolean; className?: string; preload?: boolean }) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden>
-      <defs>
-        <clipPath id="mark-disc">
-          <circle cx="20" cy="20" r="20" />
-        </clipPath>
-      </defs>
-      <g clipPath="url(#mark-disc)">
-        <rect width="40" height="40" fill="#8fd14a" />
-        <path d="M40 0v40H0z" fill="#0b1628" />
-        <path d="M6 30c1-4 1.5-8 1.2-12M10 31c.6-3 .4-6-.6-9M14 31c1.2-3.5 1.6-7 1-10" stroke="#0f2a1c" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-        <path d="M29 9v10M24.7 11.5l8.6 5M24.7 16.5l8.6-5" stroke="#dfe9f3" strokeWidth="1.6" strokeLinecap="round" />
-      </g>
-    </svg>
+    <Image
+      src={light ? "/brand/logo-light.png" : "/brand/logo-dark.png"}
+      alt="A2Z Mowing & Plowing LLC"
+      width={400}
+      height={279}
+      preload={preload}
+      className={`h-auto ${className}`}
+    />
   );
 }
+
+export const Facebook = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}>
+    <path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z" />
+  </svg>
+);
+export const Google = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}>
+    <path d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z" />
+    <path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" opacity=".8" />
+    <path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z" opacity=".6" />
+    <path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z" opacity=".9" />
+  </svg>
+);
+export const Plus = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
 
 type CTAProps = {
   href: string;

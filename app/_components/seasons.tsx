@@ -9,12 +9,12 @@ import { Check, Eyebrow, Flake, Leaf, Sun } from "./ui";
 const STRIPES = 9;
 
 const PHASES = [
-  { word: "Summer", color: "text-lawn", Icon: Sun, title: "Cut every week, same day.", body: "Mowed, trimmed and blown clean on a schedule you can set your watch by." },
-  { word: "Fall", color: "text-amber", Icon: Leaf, title: "Leaves gone before they pile up.", body: "Cleanups through October and November, and the last cut of the year at the right height." },
-  { word: "Winter", color: "text-frost", Icon: Flake, title: "Plowed before you're up.", body: "We go out as the snow tapers off, so the drive is clear and salted by morning." },
+  { word: "Summer", color: "text-lawn", Icon: Sun, title: "Cut, trimmed and edged.", body: "Weekly and biweekly mowing for homes and businesses, finished with trimming and hard edging every visit." },
+  { word: "Fall", color: "text-amber", Icon: Leaf, title: "Cleaned up and hauled off.", body: "Fall cleanups and leaf removal, with the debris loaded onto our own trailer instead of left at the curb." },
+  { word: "Winter", color: "text-frost", Icon: Flake, title: "Open on time.", body: "Parking lots, drive aisles and driveways cleared through the storm, then salted for the refreeze." },
 ];
 
-const CHECKS = ["Driveway pushed clear", "Walks & steps shoveled", "Salt down on the ice"];
+const CHECKS = ["Lot & drive aisles pushed", "City-plow bank cleared", "Salt down for the refreeze"];
 
 /**
  * A long window onto the world. The navy services panel splits into mowing
@@ -104,7 +104,7 @@ export function Seasons() {
 
         <div className="absolute inset-x-0 top-24 px-6 sm:top-28 sm:px-12 lg:px-16">
           <Eyebrow className="text-cream/80">
-            <span id="seasons-title">The year at A2Z</span>
+            <span id="seasons-title">Mowing all season, plowing all winter</span>
           </Eyebrow>
         </div>
 
