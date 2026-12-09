@@ -15,7 +15,7 @@ function Card({ s, n }: { s: Service; n: number }) {
     <article
       data-card
       data-cursor={w ? "Winter" : "Summer"}
-      className={`group relative flex h-[min(70svh,540px)] w-[min(82vw,360px)] shrink-0 flex-col overflow-hidden rounded-[30px] p-3 ${w ? "bg-dusk text-frost" : "bg-pine text-cream"}`}
+      className={`group relative flex h-full max-h-[540px] w-[min(82vw,360px)] shrink-0 flex-col overflow-hidden rounded-[30px] p-3 ${w ? "bg-dusk text-frost" : "bg-pine text-cream"}`}
     >
       <div className="relative flex-1 overflow-hidden rounded-[22px] bg-black/20">
         <div data-art className="absolute inset-y-0 -inset-x-[18%]">
@@ -28,9 +28,9 @@ function Card({ s, n }: { s: Service; n: number }) {
           <ServiceIcon name={s.icon} className="size-6" />
         </span>
       </div>
-      <div className="px-3 pt-5 pb-3">
+      <div className="px-3 pt-4 pb-2 [@media(min-height:760px)]:pt-5 [@media(min-height:760px)]:pb-3">
         <h3 className="text-[1.4rem] leading-tight font-semibold tracking-tight">{s.title}</h3>
-        <p className={`mt-2 text-[15px] leading-snug ${w ? "text-frost/70" : "text-cream/70"}`}>{s.blurb}</p>
+        <p className={`mt-2 text-[15px] leading-snug [@media(max-height:680px)]:hidden ${w ? "text-frost/70" : "text-cream/70"}`}>{s.blurb}</p>
       </div>
     </article>
   );
@@ -131,10 +131,10 @@ export function Services() {
   return (
     <section ref={root} id="services" className={`relative z-10 text-cream transition-colors duration-[1200ms] ${half === "winter" ? "bg-night" : "bg-forest"}`} aria-labelledby="services-title">
       <div data-pin className="relative flex h-svh min-h-[640px] flex-col overflow-x-auto overflow-y-hidden motion-safe:overflow-x-hidden">
-        <div className="flex flex-wrap items-end justify-between gap-6 px-6 pt-24 sm:px-12 lg:px-16 lg:pt-28">
+        <div className="flex flex-wrap items-end justify-between gap-6 px-6 pt-[clamp(5rem,11svh,7rem)] sm:px-12 lg:px-16">
           <div>
             <Eyebrow className="text-lawn">Services</Eyebrow>
-            <h2 id="services-title" className="display mt-4 text-[clamp(2.6rem,6vw,5.8rem)]">
+            <h2 id="services-title" className="display mt-4 text-[clamp(2.4rem,min(6vw,8.5svh),5.8rem)]">
               Two seasons.
               <br />
               <span className="text-cream/45">One crew.</span>
@@ -161,7 +161,7 @@ export function Services() {
           </div>
         </div>
 
-        <div className="relative mt-8 flex-1 [perspective:1600px]">
+        <div className="relative mt-[clamp(1rem,3svh,2rem)] min-h-0 flex-1 py-1 [perspective:1600px]">
           <div data-track className="flex h-full w-max items-center gap-4 px-6 sm:px-12 lg:px-16">
             {summer.map((s, i) => (
               <Card key={s.title} s={s} n={i + 1} />
@@ -169,7 +169,7 @@ export function Services() {
 
             <div
               data-divider
-              className="relative flex h-[min(70svh,540px)] w-[min(86vw,520px)] shrink-0 flex-col justify-between overflow-hidden rounded-[30px] bg-frost p-8 text-night"
+              className="relative flex h-full max-h-[540px] w-[min(86vw,520px)] shrink-0 flex-col justify-between overflow-hidden rounded-[30px] bg-frost p-8 text-night"
             >
               {Array.from({ length: 9 }, (_, i) => (
                 <span key={i} data-flake className="absolute text-night/25" style={{ left: `${(i * 37) % 90}%`, top: `${(i * 53) % 80}%` }}>
@@ -192,7 +192,7 @@ export function Services() {
           </div>
         </div>
 
-        <div className="mx-6 mt-6 mb-8 flex items-center gap-4 sm:mx-12 lg:mx-16">
+        <div className="mx-6 mt-[clamp(0.75rem,2.5svh,1.5rem)] mb-[clamp(1rem,3svh,2rem)] flex items-center gap-4 sm:mx-12 lg:mx-16">
           <span className="eyebrow w-16 text-cream/60">{half}</span>
           <div className="relative h-px flex-1 bg-white/15">
             <div data-bar className={`absolute inset-0 origin-left transition-colors duration-500 ${half === "winter" ? "bg-frost" : "bg-lawn"}`} />
