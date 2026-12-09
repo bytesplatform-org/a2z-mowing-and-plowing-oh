@@ -1,0 +1,203 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { gsap, useGSAP, ScrollTrigger, MQ } from "./gsap";
+import { SERVICES, type Service } from "../_lib/site";
+import { ArrowUpRight, Eyebrow, Flake, ServiceIcon } from "./ui";
+
+const summer = SERVICES.filter((s) => s.season === "summer");
+const winter = SERVICES.filter((s) => s.season === "winter");
+
+function Card({ s, n }: { s: Service; n: number }) {
+  const w = s.season === "winter";
+  return (
+    <article
+      data-card
+      data-cursor={w ? "Winter" : "Summer"}
+      className={`group relative flex h-[min(68svh,520px)] w-[min(82vw,360px)] shrink-0 flex-col overflow-hidden rounded-[30px] p-3 ${w ? "bg-dusk text-frost" : "bg-pine text-cream"}`}
+    >
+      <div className={`relative flex-1 overflow-hidden rounded-[22px] ${w ? "bg-[#22385f]" : "bg-lawn text-forest"}`}>
+        <div className={`absolute inset-0 ${w ? "bg-[radial-gradient(circle,rgba(255,255,255,.55)_1.2px,transparent_1.6px)] bg-[length:22px_22px] opacity-50" : "stripes opacity-80"}`} />
+        <div data-art className="absolute inset-0 grid place-items-center">
+          <span className={`grid size-[46%] max-w-40 place-items-center rounded-full transition-transform duration-700 ease-out-expo group-hover:scale-110 group-hover:-rotate-6 ${w ? "bg-frost text-night" : "bg-forest text-lawn"}`}>
+            <ServiceIcon name={s.icon} className="size-1/2" />
+          </span>
+        </div>
+        <span className={`absolute top-4 left-4 font-mono text-xs ${w ? "text-frost/70" : "text-forest/70"}`}>{String(n).padStart(2, "0")}</span>
+        <span className={`eyebrow absolute top-3 right-3 rounded-full px-3 py-1.5 ${w ? "bg-night/60 text-frost" : "bg-forest/10 text-forest"}`}>{s.season}</span>
+      </div>
+      <div className="px-3 pt-5 pb-3">
+        <h3 className="text-2xl font-semibold tracking-tight">{s.title}</h3>
+        <p className={`mt-2 text-[15px] leading-snug ${w ? "text-frost/70" : "text-cream/70"}`}>{s.blurb}</p>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Pinned horizontal run through every service. Summer cards first, then a
+ * "the snow comes" card, then winter. The panel itself turns from forest to
+ * winter night as the snow card crosses the middle of the screen.
+ */
+export function Services() {
+  const root = useRef<HTMLElement>(null);
+  const [half, setHalf] = useState<"summer" | "winter">("summer");
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
+
+  useGSAP(
+    () => {
+      const el = root.current!;
+      const track = el.querySelector<HTMLElement>("[data-track]")!;
+      const bar = el.querySelector<HTMLElement>("[data-bar]")!;
+      const cards = gsap.utils.toArray<HTMLElement>("[data-card]", el);
+      const divider = el.querySelector<HTMLElement>("[data-divider]")!;
+
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        const dist = () => track.scrollWidth - window.innerWidth;
+        // where the snow card sits in the run (0..1)
+        const turn = () => Math.min(1, Math.max(0, (divider.offsetLeft + divider.offsetWidth / 2 - window.innerWidth / 2) / dist()));
+
+        const skew = gsap.quickTo(cards, "skewX", { duration: 0.6, ease: "power3" });
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: () => `+=${dist()}`,
+            pin: el.querySelector("[data-pin]"),
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              setHalf(self.progress > turn() ? "winter" : "summer");
+              skew(gsap.utils.clamp(-5, 5, self.getVelocity() / -400));
+            },
+          },
+        });
+        tlRef.current = tl;
+        tl.to(track, { x: () => -dist(), duration: 1 }, 0).fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
+
+        // each card swings in from the right as it enters the screen
+        cards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            { rotateY: -28, rotateZ: 3, y: 40, opacity: 0.35, transformOrigin: "0% 50%" },
+            {
+              rotateY: 0,
+              rotateZ: 0,
+              y: 0,
+              opacity: 1,
+              ease: "power2.out",
+              scrollTrigger: { trigger: card, containerAnimation: tl, start: "left 100%", end: "left 55%", scrub: true },
+            },
+          );
+          const art = card.querySelector("[data-art]");
+          if (art) gsap.fromTo(art, { xPercent: 18 }, { xPercent: -18, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tl, start: "left right", end: "right left", scrub: true } });
+        });
+
+        gsap.from(divider.querySelectorAll("[data-flake]"), {
+          y: -120,
+          rotate: 180,
+          opacity: 0,
+          stagger: 0.05,
+          ease: "power2.out",
+          scrollTrigger: { trigger: divider, containerAnimation: tl, start: "left 90%", end: "left 40%", scrub: true },
+        });
+
+        return () => {
+          tlRef.current = null;
+        };
+      });
+    },
+    { scope: root },
+  );
+
+  const jump = (to: "summer" | "winter") => {
+    const st = tlRef.current?.scrollTrigger;
+    if (!st) {
+      root.current?.querySelector(to === "winter" ? "[data-divider]" : "[data-card]")?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+      return;
+    }
+    const divider = root.current!.querySelector<HTMLElement>("[data-divider]")!;
+    const track = root.current!.querySelector<HTMLElement>("[data-track]")!;
+    const dist = track.scrollWidth - window.innerWidth;
+    const p = to === "summer" ? 0 : Math.min(1, (divider.offsetLeft - 40) / dist);
+    window.scrollTo({ top: st.start + (st.end - st.start) * p, behavior: "smooth" });
+    ScrollTrigger.update();
+  };
+
+  return (
+    <section ref={root} id="services" className={`relative z-10 text-cream transition-colors duration-[1200ms] ${half === "winter" ? "bg-night" : "bg-forest"}`} aria-labelledby="services-title">
+      <div data-pin className="relative flex h-svh min-h-[640px] flex-col overflow-x-auto overflow-y-hidden motion-safe:overflow-x-hidden">
+        <div className="flex flex-wrap items-end justify-between gap-6 px-6 pt-24 sm:px-12 lg:px-16 lg:pt-28">
+          <div>
+            <Eyebrow className="text-lawn">Services</Eyebrow>
+            <h2 id="services-title" className="display mt-4 text-[clamp(2.6rem,6vw,5.8rem)]">
+              Two seasons.
+              <br />
+              <span className="text-cream/45">One crew.</span>
+            </h2>
+          </div>
+          <div className="flex flex-col items-end gap-4">
+            <div className="flex gap-2 rounded-full bg-white/8 p-1.5 ring-1 ring-white/10" role="group" aria-label="Jump to season">
+              {(["summer", "winter"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => jump(k)}
+                  aria-pressed={half === k}
+                  className={`rounded-full px-5 py-2.5 text-sm font-medium capitalize transition-colors duration-500 ${half === k ? (k === "summer" ? "bg-lawn text-forest" : "bg-frost text-night") : "text-cream/70 hover:text-cream"}`}
+                >
+                  {k} <span className="opacity-60">({k === "summer" ? summer.length : winter.length})</span>
+                </button>
+              ))}
+            </div>
+            <a href="#quote" className="group hidden items-center gap-2 text-sm text-cream/70 hover:text-cream sm:flex">
+              Not sure what you need? Ask us
+              <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
+            </a>
+          </div>
+        </div>
+
+        <div className="relative mt-8 flex-1 [perspective:1600px]">
+          <div data-track className="flex h-full w-max items-center gap-4 px-6 sm:px-12 lg:px-16">
+            {summer.map((s, i) => (
+              <Card key={s.title} s={s} n={i + 1} />
+            ))}
+
+            <div
+              data-divider
+              className="relative flex h-[min(68svh,520px)] w-[min(86vw,520px)] shrink-0 flex-col justify-between overflow-hidden rounded-[30px] bg-frost p-8 text-night"
+            >
+              {Array.from({ length: 9 }, (_, i) => (
+                <span key={i} data-flake className="absolute text-night/25" style={{ left: `${(i * 37) % 90}%`, top: `${(i * 53) % 80}%` }}>
+                  <Flake className="size-6" />
+                </span>
+              ))}
+              <p className="eyebrow relative">Late November</p>
+              <p className="display relative text-[clamp(2.6rem,5vw,4.4rem)]">
+                Then the
+                <br />
+                snow comes.
+              </p>
+              <p className="relative max-w-xs text-[15px] leading-snug text-night/70">Same crew, same number. The mowers go in the shed and the plows go on the trucks.</p>
+            </div>
+
+            {winter.map((s, i) => (
+              <Card key={s.title} s={s} n={summer.length + i + 1} />
+            ))}
+            <div className="w-6 shrink-0 sm:w-12" aria-hidden />
+          </div>
+        </div>
+
+        <div className="mx-6 mt-6 mb-8 flex items-center gap-4 sm:mx-12 lg:mx-16">
+          <span className="eyebrow w-16 text-cream/60">{half}</span>
+          <div className="relative h-px flex-1 bg-white/15">
+            <div data-bar className={`absolute inset-0 origin-left transition-colors duration-500 ${half === "winter" ? "bg-frost" : "bg-lawn"}`} />
+          </div>
+          <span className="eyebrow text-cream/60">{String(SERVICES.length).padStart(2, "0")} services</span>
+        </div>
+      </div>
+    </section>
+  );
+}
