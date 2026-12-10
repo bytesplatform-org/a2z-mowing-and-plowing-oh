@@ -33,28 +33,28 @@ export function Footer() {
   );
 
   return (
-    <footer ref={root} className="relative z-10 overflow-hidden bg-forest px-6 pt-20 text-cream sm:px-12 lg:px-16">
-      <div className="grid gap-10 border-t border-cream/10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+    <footer ref={root} className="relative z-10 overflow-hidden bg-coal px-6 pt-20 text-bone sm:px-12 lg:px-16">
+      <div className="grid gap-10 border-t border-bone/10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
           <Logo light className="w-[150px]" />
-          <p className="mt-5 max-w-sm text-[15px] leading-snug text-cream/60">
+          <p className="mt-5 max-w-sm text-[15px] leading-snug text-bone/60">
             Mowing through the season and plowing through the winter across {BIZ.region}. Family-run by {BIZ.owners}.
           </p>
           <div className="mt-6 flex gap-2">
-            <a href={LINKS.facebook} target="_blank" rel="noreferrer" aria-label="A2Z on Facebook" className="grid size-11 place-items-center rounded-full bg-white/8 text-cream transition-colors hover:bg-lawn hover:text-forest">
+            <a href={LINKS.facebook} target="_blank" rel="noreferrer" aria-label="A2Z on Facebook" className="grid size-11 place-items-center rounded-full bg-white/8 text-bone transition-colors hover:bg-red hover:text-bone">
               <Facebook className="size-5" />
             </a>
-            <a href={LINKS.google} target="_blank" rel="noreferrer" aria-label="A2Z on Google" className="grid size-11 place-items-center rounded-full bg-white/8 text-cream transition-colors hover:bg-lawn hover:text-forest">
+            <a href={LINKS.google} target="_blank" rel="noreferrer" aria-label="A2Z on Google" className="grid size-11 place-items-center rounded-full bg-white/8 text-bone transition-colors hover:bg-red hover:text-bone">
               <Google className="size-5" />
             </a>
           </div>
         </div>
         <div>
-          <p className="eyebrow text-cream/45">Explore</p>
+          <p className="eyebrow text-bone/45">Explore</p>
           <ul className="mt-4 space-y-2 text-[15px]">
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="text-cream/80 transition-colors hover:text-lawn">
+                <a href={n.href} className="text-bone/80 transition-colors hover:text-flare">
                   {n.label}
                 </a>
               </li>
@@ -62,25 +62,25 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="eyebrow text-cream/45">Contact</p>
+          <p className="eyebrow text-bone/45">Contact</p>
           <ul className="mt-4 space-y-2 text-[15px]">
             <li>
-              <a href={LINKS.phone} className="text-cream/80 transition-colors hover:text-lawn">
+              <a href={LINKS.phone} className="text-bone/80 transition-colors hover:text-flare">
                 {BIZ.phone}
               </a>
             </li>
             <li>
-              <a href={LINKS.sms} className="text-cream/80 transition-colors hover:text-lawn">
+              <a href={LINKS.sms} className="text-bone/80 transition-colors hover:text-flare">
                 Send a text
               </a>
             </li>
             <li>
-              <a href={LINKS.google} target="_blank" rel="noreferrer" className="text-cream/80 transition-colors hover:text-lawn">
+              <a href={LINKS.google} target="_blank" rel="noreferrer" className="text-bone/80 transition-colors hover:text-flare">
                 Reviews on Google
               </a>
             </li>
             <li>
-              <a href="#quote" className="text-cream/80 transition-colors hover:text-lawn">
+              <a href="#quote" className="text-bone/80 transition-colors hover:text-flare">
                 Free quote
               </a>
             </li>
@@ -100,7 +100,7 @@ export function Footer() {
         ))}
       </p>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-cream/10 py-6 text-xs text-cream/45">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-bone/10 py-6 text-xs text-bone/45">
         <p>
           © <span ref={year} /> {BIZ.legal}. {BIZ.city}, {BIZ.state}.
         </p>

@@ -107,27 +107,27 @@ export function Hero() {
         {/* soft shade so copy reads over sky and grass */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_70%_at_0%_20%,rgba(246,239,214,.75),transparent_60%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/35 to-transparent" />
-        <div data-dim className="pointer-events-none absolute inset-0 bg-forest opacity-0" />
+        <div data-dim className="pointer-events-none absolute inset-0 bg-coal opacity-0" />
 
         {/* cream frame: a rounded window cut out of the page with a giant shadow */}
         <div
           data-frame
-          className="pointer-events-none absolute z-10 [inset:var(--inset,12px)] rounded-[var(--radius,32px)] shadow-[0_0_0_100vmax_var(--color-cream)]"
+          className="pointer-events-none absolute z-10 [inset:var(--inset,12px)] rounded-[var(--radius,32px)] shadow-[0_0_0_100vmax_var(--color-bone)]"
         />
 
         <div data-copy className="absolute inset-x-0 top-[17%] z-20 px-6 sm:top-[19%] sm:px-12 lg:px-16">
-          <p data-rise className="eyebrow mb-5 inline-flex items-center gap-2 rounded-full bg-paper/70 px-3 py-1.5 text-forest backdrop-blur">
-            <span className="size-1.5 rounded-full bg-lawn" />
+          <p data-rise className="eyebrow mb-5 inline-flex items-center gap-2 rounded-full bg-paper/70 px-3 py-1.5 text-coal backdrop-blur">
+            <span className="size-1.5 rounded-full bg-red" />
             Family-run · {BIZ.city}, {BIZ.state}
           </p>
-          <h1 className="display text-[clamp(3.4rem,8.6vw,9rem)] text-forest">
+          <h1 className="display text-[clamp(3.4rem,8.6vw,9rem)] text-coal">
             <span data-line className="line-mask block">
               <span className="block">Every season,</span>
             </span>
             <span data-line className="line-mask flex items-center gap-[0.18em]">
               <span className="block">handled.</span>
               <span data-rise className="relative hidden size-[0.78em] shrink-0 sm:block">
-                <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 size-full text-forest" aria-hidden>
+                <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 size-full text-coal" aria-hidden>
                   <defs>
                     <path id="badge-circle" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" />
                   </defs>
@@ -135,13 +135,13 @@ export function Hero() {
                     <textPath href="#badge-circle">{BADGE}</textPath>
                   </text>
                 </svg>
-                <span className="absolute inset-[30%] grid place-items-center rounded-full bg-lawn text-forest">
+                <span className="absolute inset-[30%] grid place-items-center rounded-full bg-red text-bone">
                   <ServiceIcon name="mower" className="size-[55%]" />
                 </span>
               </span>
             </span>
           </h1>
-          <p data-rise className="mt-6 max-w-[30rem] text-[17px] leading-snug text-forest/80">
+          <p data-rise className="mt-6 max-w-[30rem] text-[17px] leading-snug text-coal/80">
             Mowing all season, plowing all winter. Residential and commercial lawn care, mulch and landscaping, then snow plowing and salting for homes and businesses across {BIZ.region}.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -151,7 +151,7 @@ export function Hero() {
               </CTA>
             </span>
             <span data-rise>
-              <CTA href={LINKS.phone} variant="cream" icon={false} className="ring-1 ring-forest/15">
+              <CTA href={LINKS.phone} variant="cream" icon={false} className="ring-1 ring-coal/15">
                 {`Call ${BIZ.phone}`}
               </CTA>
             </span>
@@ -159,13 +159,13 @@ export function Hero() {
         </div>
 
         {/* the brothers, top right */}
-        <div data-card className="absolute top-[17%] right-6 z-20 hidden w-64 overflow-hidden rounded-[26px] bg-lawn text-forest lg:right-16 lg:block">
+        <div data-card className="absolute top-[17%] right-6 z-20 hidden w-64 overflow-hidden rounded-[26px] bg-red text-bone lg:right-16 lg:block">
           <div className="relative h-36">
             <Image src={PHOTOS.brothers.src} alt={PHOTOS.brothers.alt} fill sizes="256px" className="object-cover object-[50%_22%]" />
           </div>
           <div className="p-4">
             <p className="text-lg leading-tight font-semibold tracking-tight">Two brothers, two seasons</p>
-            <p className="mt-1 text-[13px] leading-snug text-forest/75">{BIZ.owners} cut grass all summer and push snow all winter.</p>
+            <p className="mt-1 text-[13px] leading-snug text-bone/85">{BIZ.owners} cut grass all summer and push snow all winter.</p>
           </div>
         </div>
 
@@ -185,32 +185,32 @@ export function Hero() {
               <div className="bite flex items-center gap-4 rounded-[26px] bg-paper/95 p-3 pr-16 backdrop-blur [--bite:34px]">
                 <div className="relative size-[84px] shrink-0 overflow-hidden rounded-[20px]">
                   <Image src={c.photo.src} alt="" fill sizes="84px" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-110" />
-                  <span className={`absolute bottom-1.5 left-1.5 grid size-7 place-items-center rounded-full ${i ? "bg-night text-frost" : "bg-lawn text-forest"}`}>
+                  <span className={`absolute bottom-1.5 left-1.5 grid size-7 place-items-center rounded-full ${i ? "bg-night text-frost" : "bg-red text-bone"}`}>
                     <ServiceIcon name={c.icon} className="size-4" />
                   </span>
                 </div>
                 <div>
-                  <p className="eyebrow text-forest/50">{c.season}</p>
-                  <p className="mt-1 text-xl font-semibold tracking-tight text-forest">{c.title}</p>
-                  <p className="mt-0.5 text-[13px] leading-snug text-forest/65">{c.body}</p>
+                  <p className="eyebrow text-coal/50">{c.season}</p>
+                  <p className="mt-1 text-xl font-semibold tracking-tight text-coal">{c.title}</p>
+                  <p className="mt-0.5 text-[13px] leading-snug text-coal/65">{c.body}</p>
                 </div>
               </div>
-              <span className="absolute top-0 right-0 grid size-[54px] place-items-center rounded-full bg-forest text-lawn transition-transform duration-500 ease-out-expo group-hover:rotate-45">
+              <span className="absolute top-0 right-0 grid size-[54px] place-items-center rounded-full bg-coal text-flare transition-transform duration-500 ease-out-expo group-hover:rotate-45">
                 <ArrowUpRight className="size-5" />
               </span>
             </a>
           ))}
         </div>
 
-        <div data-hint className="absolute right-10 bottom-8 z-20 hidden items-center gap-3 text-cream lg:flex">
+        <div data-hint className="absolute right-10 bottom-8 z-20 hidden items-center gap-3 text-bone lg:flex">
           <span className="eyebrow">Scroll to mow</span>
-          <span className="relative h-10 w-[22px] rounded-full ring-1 ring-cream/60">
-            <span className="absolute top-2 left-1/2 h-2 w-[2px] -translate-x-1/2 animate-bounce rounded-full bg-cream" />
+          <span className="relative h-10 w-[22px] rounded-full ring-1 ring-bone/60">
+            <span className="absolute top-2 left-1/2 h-2 w-[2px] -translate-x-1/2 animate-bounce rounded-full bg-bone" />
           </span>
         </div>
 
         {/* mid-scroll caption while the lawn gets cut */}
-        <div data-cap className="motion-reduce:hidden pointer-events-none absolute inset-x-0 bottom-[12%] z-20 px-6 text-center text-cream sm:px-12">
+        <div data-cap className="motion-reduce:hidden pointer-events-none absolute inset-x-0 bottom-[12%] z-20 px-6 text-center text-bone sm:px-12">
           <p className="display text-[clamp(2.6rem,7vw,7rem)] drop-shadow-[0_4px_30px_rgba(0,0,0,.35)]">
             <span data-cap-line className="line-mask block">
               <span className="block">Clean lines.</span>
@@ -219,8 +219,8 @@ export function Hero() {
               <span className="block">Every week.</span>
             </span>
           </p>
-          <p data-cap-meta className="eyebrow mt-5 inline-flex items-center gap-3 rounded-full bg-forest/60 px-4 py-2 opacity-0 backdrop-blur">
-            Stripe <span data-stripe-n className="tabular-nums text-lawn">01</span> / 10
+          <p data-cap-meta className="eyebrow mt-5 inline-flex items-center gap-3 rounded-full bg-coal/60 px-4 py-2 opacity-0 backdrop-blur">
+            Stripe <span data-stripe-n className="tabular-nums text-flare">01</span> / 10
           </p>
         </div>
       </div>

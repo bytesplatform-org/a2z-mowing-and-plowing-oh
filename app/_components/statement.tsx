@@ -22,7 +22,7 @@ const TEXT: Part[] = [
 ];
 
 /**
- * First opaque panel. It rises over the mowed lawn, growing from a card to
+ * About panel. It rises out of the dark quote section, growing from a card to
  * full width, while the statement fills in word by word as you scroll and the
  * crew photo opens up beside the promises.
  */
@@ -37,8 +37,8 @@ export function Statement() {
       mm.add(MQ.motion, () => {
         gsap.fromTo(
           el,
-          { scale: 0.86, borderRadius: 80, y: 60 },
-          { scale: 1, borderRadius: 40, y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 15%", scrub: true } },
+          { scale: 0.86, borderTopLeftRadius: 80, borderTopRightRadius: 80, y: 60 },
+          { scale: 1, borderTopLeftRadius: 40, borderTopRightRadius: 40, y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 15%", scrub: true } },
         );
         const text = q("[data-text]")[0];
         gsap.fromTo(q("[data-w]"), { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: text, start: "top 80%", end: "bottom 45%", scrub: true } });
@@ -60,11 +60,11 @@ export function Statement() {
   let wordIndex = 0;
 
   return (
-    <section ref={root} id="about" className="relative z-10 -mt-[100svh] origin-top rounded-t-[40px] bg-cream px-6 pt-28 pb-24 sm:px-12 lg:px-16 lg:pt-36" aria-labelledby="statement-title">
-      <Eyebrow className="text-forest/60">
+    <section ref={root} id="about" className="relative z-10 origin-top rounded-t-[40px] bg-bone px-6 pt-28 pb-24 sm:px-12 lg:px-16 lg:pt-36" aria-labelledby="statement-title">
+      <Eyebrow className="text-coal/60">
         <span id="statement-title">Two brothers, two seasons</span>
       </Eyebrow>
-      <p data-text className="mt-8 max-w-[24ch] text-[clamp(2rem,4.6vw,4.6rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-forest">
+      <p data-text className="mt-8 max-w-[24ch] text-[clamp(2rem,4.6vw,4.6rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-coal">
         {TEXT.map((part, i) => {
           if (typeof part === "string") {
             return part.split(" ").map((w) => (
@@ -75,13 +75,13 @@ export function Statement() {
           }
           if ("photo" in part) {
             return (
-              <span key={i} data-pill aria-hidden className="relative mr-[0.24em] inline-block h-[0.92em] w-[1.9em] translate-y-[0.12em] overflow-hidden rounded-full align-baseline ring-2 ring-cream">
+              <span key={i} data-pill aria-hidden className="relative mr-[0.24em] inline-block h-[0.92em] w-[1.9em] translate-y-[0.12em] overflow-hidden rounded-full align-baseline ring-2 ring-bone">
                 <Image src={part.photo.src} alt="" fill sizes="160px" className="object-cover" style={{ objectPosition: part.pos }} />
               </span>
             );
           }
           return (
-            <span key={i} data-pill aria-hidden className={`mr-[0.24em] inline-grid h-[0.92em] w-[1.6em] translate-y-[0.1em] place-items-center rounded-full align-baseline ${part.pill === "mower" ? "bg-lawn text-forest" : "bg-night text-frost"}`}>
+            <span key={i} data-pill aria-hidden className={`mr-[0.24em] inline-grid h-[0.92em] w-[1.6em] translate-y-[0.1em] place-items-center rounded-full align-baseline ${part.pill === "mower" ? "bg-red text-bone" : "bg-night text-frost"}`}>
               <ServiceIcon name={part.pill} className="size-[0.6em]" />
             </span>
           );
@@ -89,19 +89,19 @@ export function Statement() {
       </p>
 
       <div className="mt-20 grid gap-4 lg:grid-cols-[1.1fr_1fr]">
-        <div data-crew className="relative min-h-[360px] overflow-hidden rounded-[32px] bg-forest lg:min-h-0">
+        <div data-crew className="relative min-h-[360px] overflow-hidden rounded-[32px] bg-coal lg:min-h-0">
           <Image src={PHOTOS.team.src} alt={PHOTOS.team.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 pt-20 text-cream">
-            <p className="eyebrow text-lawn">The crew</p>
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 pt-20 text-bone">
+            <p className="eyebrow text-flare">The crew</p>
             <p className="mt-2 max-w-sm text-lg leading-snug font-medium">Family-run out of Nelsonville, on the route all twelve months.</p>
           </div>
         </div>
-        <div data-promises className="grid gap-px overflow-hidden rounded-[32px] bg-forest/10 sm:grid-cols-2">
+        <div data-promises className="grid gap-px overflow-hidden rounded-[32px] bg-coal/10 sm:grid-cols-2">
           {PROMISES.map((p, i) => (
-            <div key={p.title} data-promise className="bg-cream p-6 lg:p-7">
-              <p className="font-mono text-xs text-forest/45">0{i + 1}</p>
-              <p className="mt-8 text-xl font-semibold tracking-tight text-forest">{p.title}</p>
-              <p className="mt-2 text-[15px] leading-snug text-forest/65">{p.body}</p>
+            <div key={p.title} data-promise className="bg-bone p-6 lg:p-7">
+              <p className="font-mono text-xs text-coal/45">0{i + 1}</p>
+              <p className="mt-8 text-xl font-semibold tracking-tight text-coal">{p.title}</p>
+              <p className="mt-2 text-[15px] leading-snug text-coal/65">{p.body}</p>
             </div>
           ))}
         </div>

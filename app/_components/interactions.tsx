@@ -81,10 +81,10 @@ export function Interactions() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[80] hidden [@media(hover:hover)_and_(pointer:fine)]:block">
-      <div ref={dot} className="invisible fixed top-0 left-0 size-2 rounded-full bg-lawn mix-blend-difference" />
+      <div ref={dot} className="invisible fixed top-0 left-0 size-2 rounded-full bg-red" />
       <div
         ref={ring}
-        className="invisible fixed top-0 left-0 grid size-24 scale-[0.32] place-items-center rounded-full bg-lawn text-forest"
+        className="invisible fixed top-0 left-0 grid size-24 scale-[0.32] place-items-center rounded-full bg-red text-bone"
       >
         <span ref={label} className="invisible font-mono text-[11px] uppercase tracking-[0.16em]" />
       </div>

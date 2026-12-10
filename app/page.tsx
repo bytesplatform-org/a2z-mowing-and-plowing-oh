@@ -25,14 +25,14 @@ export default function Home() {
       <Nav />
       <main className="relative z-10">
         <Hero />
-        <Statement />
         <Services />
+        <Area />
+        <Quote />
+        <Statement />
         <Seasons />
         <Process />
         <Work />
-        <Area />
         <Faq />
-        <Quote />
       </main>
       <Footer />
       <Interactions />

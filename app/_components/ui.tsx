@@ -182,17 +182,17 @@ type CTAProps = {
 };
 
 const VARIANTS = {
-  lawn: "bg-lawn text-forest",
-  dark: "bg-forest text-cream",
+  lawn: "bg-red text-bone",
+  dark: "bg-coal text-bone",
   glass: "bg-white/12 text-white ring-1 ring-white/25 backdrop-blur-md",
-  cream: "bg-cream text-forest",
+  cream: "bg-bone text-coal",
   amber: "bg-amber text-night",
 };
 const DOTS = {
-  lawn: "bg-forest text-lawn",
-  dark: "bg-lawn text-forest",
-  glass: "bg-white text-forest",
-  cream: "bg-forest text-cream",
+  lawn: "bg-coal text-flare",
+  dark: "bg-red text-bone",
+  glass: "bg-white text-coal",
+  cream: "bg-coal text-bone",
   amber: "bg-night text-amber",
 };
 

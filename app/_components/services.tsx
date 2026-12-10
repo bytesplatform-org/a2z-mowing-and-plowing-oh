@@ -15,7 +15,7 @@ function Card({ s, n }: { s: Service; n: number }) {
     <article
       data-card
       data-cursor={w ? "Winter" : "Summer"}
-      className={`group relative flex h-full max-h-[540px] w-[min(82vw,360px)] shrink-0 flex-col overflow-hidden rounded-[30px] p-3 ${w ? "bg-dusk text-frost" : "bg-pine text-cream"}`}
+      className={`group relative flex h-full max-h-[540px] w-[min(82vw,360px)] shrink-0 flex-col overflow-hidden rounded-[30px] p-3 ${w ? "bg-dusk text-frost" : "bg-soot text-bone"}`}
     >
       <div className="relative flex-1 overflow-hidden rounded-[22px] bg-black/20">
         <div data-art className="absolute inset-y-0 -inset-x-[18%]">
@@ -24,13 +24,13 @@ function Card({ s, n }: { s: Service; n: number }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/25" />
         <span className="absolute top-4 left-4 font-mono text-xs text-white/85">{String(n).padStart(2, "0")}</span>
         <span className="eyebrow absolute top-3 right-3 rounded-full bg-black/35 px-3 py-1.5 text-white backdrop-blur">{s.who}</span>
-        <span className={`absolute bottom-3 left-3 grid size-12 place-items-center rounded-full transition-transform duration-700 ease-out-expo group-hover:-rotate-12 ${w ? "bg-frost text-night" : "bg-lawn text-forest"}`}>
+        <span className={`absolute bottom-3 left-3 grid size-12 place-items-center rounded-full transition-transform duration-700 ease-out-expo group-hover:-rotate-12 ${w ? "bg-frost text-night" : "bg-red text-bone"}`}>
           <ServiceIcon name={s.icon} className="size-6" />
         </span>
       </div>
       <div className="px-3 pt-4 pb-2 [@media(min-height:760px)]:pt-5 [@media(min-height:760px)]:pb-3">
         <h3 className="text-[1.4rem] leading-tight font-semibold tracking-tight">{s.title}</h3>
-        <p className={`mt-2 text-[15px] leading-snug [@media(max-height:680px)]:hidden ${w ? "text-frost/70" : "text-cream/70"}`}>{s.blurb}</p>
+        <p className={`mt-2 text-[15px] leading-snug [@media(max-height:680px)]:hidden ${w ? "text-frost/70" : "text-bone/70"}`}>{s.blurb}</p>
       </div>
     </article>
   );
@@ -59,6 +59,15 @@ export function Services() {
         const dist = () => track.scrollWidth - window.innerWidth;
         // where the snow card sits in the run (0..1)
         const turn = () => Math.min(1, Math.max(0, (divider.offsetLeft + divider.offsetWidth / 2 - window.innerWidth / 2) / dist()));
+
+        // header rises in while the panel slides up over the hero lawn
+        gsap.from(el.querySelectorAll("[data-head]"), {
+          y: 80,
+          autoAlpha: 0,
+          stagger: 0.1,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top 85%", end: "top 25%", scrub: true },
+        });
 
         const skew = gsap.quickTo(cards, "skewX", { duration: 0.6, ease: "power3" });
         const tl = gsap.timeline({
@@ -129,18 +138,18 @@ export function Services() {
   };
 
   return (
-    <section ref={root} id="services" className={`relative z-10 text-cream transition-colors duration-[1200ms] ${half === "winter" ? "bg-night" : "bg-forest"}`} aria-labelledby="services-title">
+    <section ref={root} id="services" className={`relative z-10 -mt-[100svh] rounded-t-[40px] text-bone transition-colors duration-[1200ms] ${half === "winter" ? "bg-night" : "bg-coal"}`} aria-labelledby="services-title">
       <div data-pin className="relative flex h-svh min-h-[640px] flex-col overflow-x-auto overflow-y-hidden motion-safe:overflow-x-hidden">
         <div className="flex flex-wrap items-end justify-between gap-6 px-6 pt-[clamp(5rem,11svh,7rem)] sm:px-12 lg:px-16">
-          <div>
-            <Eyebrow className="text-lawn">Services</Eyebrow>
+          <div data-head>
+            <Eyebrow className="text-flare">Services</Eyebrow>
             <h2 id="services-title" className="display mt-4 text-[clamp(2.4rem,min(6vw,8.5svh),5.8rem)]">
               Two seasons.
               <br />
-              <span className="text-cream/45">One crew.</span>
+              <span className="text-bone/45">One crew.</span>
             </h2>
           </div>
-          <div className="flex flex-col items-end gap-4">
+          <div data-head className="flex flex-col items-end gap-4">
             <div className="flex gap-2 rounded-full bg-white/8 p-1.5 ring-1 ring-white/10" role="group" aria-label="Jump to season">
               {(["summer", "winter"] as const).map((k) => (
                 <button
@@ -148,13 +157,13 @@ export function Services() {
                   type="button"
                   onClick={() => jump(k)}
                   aria-pressed={half === k}
-                  className={`rounded-full px-5 py-2.5 text-sm font-medium capitalize transition-colors duration-500 ${half === k ? (k === "summer" ? "bg-lawn text-forest" : "bg-frost text-night") : "text-cream/70 hover:text-cream"}`}
+                  className={`rounded-full px-5 py-2.5 text-sm font-medium capitalize transition-colors duration-500 ${half === k ? (k === "summer" ? "bg-red text-bone" : "bg-frost text-night") : "text-bone/70 hover:text-bone"}`}
                 >
                   {k} <span className="opacity-60">({k === "summer" ? summer.length : winter.length})</span>
                 </button>
               ))}
             </div>
-            <a href="#quote" className="group hidden items-center gap-2 text-sm text-cream/70 hover:text-cream sm:flex">
+            <a href="#quote" className="group hidden items-center gap-2 text-sm text-bone/70 hover:text-bone sm:flex">
               Not sure what you need? Ask us
               <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
             </a>
@@ -193,11 +202,11 @@ export function Services() {
         </div>
 
         <div className="mx-6 mt-[clamp(0.75rem,2.5svh,1.5rem)] mb-[clamp(1rem,3svh,2rem)] flex items-center gap-4 sm:mx-12 lg:mx-16">
-          <span className="eyebrow w-16 text-cream/60">{half}</span>
+          <span className="eyebrow w-16 text-bone/60">{half}</span>
           <div className="relative h-px flex-1 bg-white/15">
-            <div data-bar className={`absolute inset-0 origin-left transition-colors duration-500 ${half === "winter" ? "bg-frost" : "bg-lawn"}`} />
+            <div data-bar className={`absolute inset-0 origin-left transition-colors duration-500 ${half === "winter" ? "bg-frost" : "bg-red"}`} />
           </div>
-          <span className="eyebrow text-cream/60">{String(SERVICES.length).padStart(2, "0")} services</span>
+          <span className="eyebrow text-bone/60">{String(SERVICES.length).padStart(2, "0")} services</span>
         </div>
       </div>
     </section>

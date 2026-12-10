@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f2a1c",
+  themeColor: "#141011",
 };
 
 const START_AT_TOP = `history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("beforeunload",function(){scrollTo(0,0)});`;
@@ -23,7 +23,7 @@ const START_AT_TOP = `history.scrollRestoration="manual";if(location.hash)histor
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${bricolage.variable}`}>
-      <body className="grain bg-forest text-ink">
+      <body className="grain bg-coal text-ink">
         {/* every load starts at the top: no restored position, no jump to a #section */}
         <InlineScript html={START_AT_TOP} />
         <SmoothScroll />

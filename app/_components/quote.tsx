@@ -39,8 +39,8 @@ export function Quote() {
   }[lean];
 
   return (
-    <section ref={root} id="quote" className="relative z-10 bg-forest px-2 pb-2 sm:px-3 sm:pb-3" aria-labelledby="quote-title">
-      <div data-panel className="relative overflow-hidden rounded-[40px] bg-moss text-cream">
+    <section ref={root} id="quote" className="relative z-10 bg-coal px-2 pb-2 sm:px-3 sm:pb-3" aria-labelledby="quote-title">
+      <div data-panel className="relative overflow-hidden rounded-[40px] bg-char text-bone">
         <div className="stripes absolute inset-0 opacity-60" />
         <div className="absolute inset-0 bg-night transition-[clip-path] duration-[1100ms] ease-in-out-quart" style={{ clipPath: clip }} aria-hidden>
           <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,.35)_1px,transparent_1.5px)] bg-[length:26px_26px]" />
@@ -49,12 +49,12 @@ export function Quote() {
         <div className="relative grid gap-12 px-5 py-20 sm:px-12 lg:grid-cols-[1fr_1.05fr] lg:px-16 lg:py-28">
           <div>
             <div data-in>
-              <Eyebrow className="text-lawn">Get in touch</Eyebrow>
+              <Eyebrow className="text-blush">Get in touch</Eyebrow>
             </div>
             <h2 id="quote-title" data-in className="display mt-5 text-[clamp(3rem,7vw,7rem)]">
               Tell us about the property.
             </h2>
-            <p data-in className="mt-6 max-w-md text-[17px] leading-snug text-cream/75">
+            <p data-in className="mt-6 max-w-md text-[17px] leading-snug text-bone/75">
               Send us the address, what you need done and the best way to reach you. If it&apos;s easier, call and ask for Alec or Zach.
             </p>
 
@@ -74,7 +74,7 @@ export function Quote() {
                   onBlur={() => setLean("both")}
                   onClick={() => setLean((l) => (l === c.id ? "both" : c.id))}
                   aria-pressed={lean === c.id}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-500 ${c.id === "mowing" ? "bg-lawn text-forest" : "bg-frost text-night"}`}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-500 ${c.id === "mowing" ? "bg-bone text-red" : "bg-frost text-night"}`}
                 >
                   {c.icon} {c.label}
                 </button>
@@ -83,18 +83,18 @@ export function Quote() {
 
             <ul data-in className="mt-12 space-y-4 text-[16px]">
               <li>
-                <a href={LINKS.phone} className="inline-flex items-center gap-3 hover:text-lawn">
-                  <Phone className="size-5 text-lawn" /> {BIZ.phone}
+                <a href={LINKS.phone} className="inline-flex items-center gap-3 hover:text-blush">
+                  <Phone className="size-5 text-blush" /> {BIZ.phone}
                 </a>
               </li>
               <li>
-                <a href={LINKS.sms} className="inline-flex items-center gap-3 hover:text-lawn">
-                  <Chat className="size-5 text-lawn" /> Text us a photo of the property
+                <a href={LINKS.sms} className="inline-flex items-center gap-3 hover:text-blush">
+                  <Chat className="size-5 text-blush" /> Text us a photo of the property
                 </a>
               </li>
               <li>
-                <a href={LINKS.facebook} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 hover:text-lawn">
-                  <Facebook className="size-5 text-lawn" /> A2Z on Facebook
+                <a href={LINKS.facebook} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 hover:text-blush">
+                  <Facebook className="size-5 text-blush" /> A2Z on Facebook
                 </a>
               </li>
             </ul>

@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #0f2a1c;
-  --color-pine: #173d29;
-  --color-moss: #24563a;
-  --color-lawn: #8fd14a;
-  --color-sprout: #c6ec8f;
-  --color-cream: #f4f1e6;
-  --color-paper: #fbfaf4;
-  --color-ink: #0c1510;
+  --color-coal: #141011;
+  --color-soot: #241c1d;
+  --color-char: #8e1016;
+  --color-red: #d21c24;
+  --color-flare: #ff5a5f;
+  --color-blush: #f6c9cb;
+  --color-bone: #f6f3f1;
+  --color-paper: #fdfcfb;
+  --color-ink: #120e0f;
   --color-night: #0b1628;
   --color-dusk: #17284a;
   --color-frost: #dfe9f3;
@@ -25,7 +26,7 @@
 }
 
 html {
-  background: var(--color-forest);
+  background: var(--color-coal);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -51,12 +52,12 @@ body {
 }
 
 ::selection {
-  background: var(--color-lawn);
-  color: var(--color-forest);
+  background: var(--color-red);
+  color: var(--color-bone);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-lawn);
+  outline: 2px solid var(--color-red);
   outline-offset: 3px;
 }
 
@@ -126,7 +127,7 @@ body {
   background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 48px, rgba(0, 0, 0, 0.06) 48px 96px);
 }
 .stripe-text {
-  background-image: repeating-linear-gradient(100deg, var(--color-lawn) 0 0.32em, #6fb83a 0.32em 0.64em);
+  background-image: repeating-linear-gradient(100deg, var(--color-red) 0 0.32em, #a8141b 0.32em 0.64em);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -146,7 +147,7 @@ body {
 /* ---------- marquee ---------- */
 .outline-type {
   -webkit-text-stroke: 1.5px currentColor;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 /* ---------- grain overlay ---------- */

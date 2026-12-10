@@ -9,7 +9,7 @@ import { Check, Eyebrow, Flake, Leaf, Sun } from "./ui";
 const STRIPES = 9;
 
 const PHASES = [
-  { word: "Summer", color: "text-lawn", Icon: Sun, title: "Cut, trimmed and edged.", body: "Weekly and biweekly mowing for homes and businesses, finished with trimming and hard edging every visit." },
+  { word: "Summer", color: "text-flare", Icon: Sun, title: "Cut, trimmed and edged.", body: "Weekly and biweekly mowing for homes and businesses, finished with trimming and hard edging every visit." },
   { word: "Fall", color: "text-amber", Icon: Leaf, title: "Cleaned up and hauled off.", body: "Fall cleanups and leaf removal, with the debris loaded onto our own trailer instead of left at the curb." },
   { word: "Winter", color: "text-frost", Icon: Flake, title: "Open on time.", body: "Parking lots, drive aisles and driveways cleared through the storm, then salted for the refreeze." },
 ];
@@ -17,7 +17,7 @@ const PHASES = [
 const CHECKS = ["Lot & drive aisles pushed", "City-plow bank cleared", "Salt down for the refreeze"];
 
 /**
- * A long window onto the world. The navy services panel splits into mowing
+ * A long window onto the world. The about panel above splits into mowing
  * stripes to reveal the lawn again; the camera swings down the driveway and
  * the year turns: summer, an autumn sunset with leaves, then a winter night
  * where the plow truck comes down the drive with its strobe going.
@@ -35,7 +35,7 @@ export function Seasons() {
 
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        // the navy panel above splits into stripes as this section arrives
+        // the about panel above splits into stripes as this section arrives
         gsap.fromTo(
           q("[data-wipe]"),
           { yPercent: 0 },
@@ -73,7 +73,7 @@ export function Seasons() {
           tl.to(q("[data-wheel]"), { yPercent: (-100 / PHASES.length) * (i + 1), duration: 0.05, ease: "power2.inOut" }, at)
             .to(q(`[data-copy="${i}"]`), { autoAlpha: 0, y: -24, duration: 0.03 }, at)
             .fromTo(q(`[data-copy="${i + 1}"]`), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.04, immediateRender: false }, at + 0.02)
-            .to(q(`[data-dot="${i + 1}"]`), { backgroundColor: "#f4f1e6", scale: 1.4, duration: 0.03 }, at);
+            .to(q(`[data-dot="${i + 1}"]`), { backgroundColor: "#f6f3f1", scale: 1.4, duration: 0.03 }, at);
         });
         tl.fromTo(q("[data-needle]"), { scaleY: 0 }, { scaleY: 1, duration: 0.62 }, 0.1);
 
@@ -99,11 +99,11 @@ export function Seasons() {
 
   return (
     <section ref={root} id="seasons" className="relative z-10 h-[520svh]" aria-labelledby="seasons-title">
-      <div className="sticky top-0 h-svh min-h-[600px] overflow-hidden text-cream">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(6,14,10,.55),transparent_55%),linear-gradient(0deg,rgba(6,14,10,.5),transparent_45%)]" />
+      <div className="sticky top-0 h-svh min-h-[600px] overflow-hidden text-bone">
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(12,8,9,.55),transparent_55%),linear-gradient(0deg,rgba(12,8,9,.5),transparent_45%)]" />
 
         <div className="absolute inset-x-0 top-24 px-6 sm:top-28 sm:px-12 lg:px-16">
-          <Eyebrow className="text-cream/80">
+          <Eyebrow className="text-bone/80">
             <span id="seasons-title">Mowing all season, plowing all winter</span>
           </Eyebrow>
         </div>
@@ -132,7 +132,7 @@ export function Seasons() {
                   </span>
                   {p.title}
                 </p>
-                <p className="mt-3 text-[16px] leading-snug text-cream/80">{p.body}</p>
+                <p className="mt-3 text-[16px] leading-snug text-bone/80">{p.body}</p>
               </div>
             ))}
           </div>
@@ -143,16 +143,16 @@ export function Seasons() {
           <div className="text-right">
             <p className="display text-[clamp(3.5rem,7vw,6.5rem)] tabular-nums">
               <span data-temp>84</span>
-              <span className="align-top text-[0.4em] text-cream/60">°F</span>
+              <span className="align-top text-[0.4em] text-bone/60">°F</span>
             </p>
-            <p className="eyebrow mt-2 text-cream/60">Outside right now*</p>
+            <p className="eyebrow mt-2 text-bone/60">Outside right now*</p>
           </div>
-          <div className="relative h-64 w-px bg-cream/25">
-            <div data-needle className="absolute inset-0 origin-top bg-cream" />
+          <div className="relative h-64 w-px bg-bone/25">
+            <div data-needle className="absolute inset-0 origin-top bg-bone" />
             {PHASES.map((p, i) => (
               <span key={p.word} className="absolute -left-[5px] flex items-center" style={{ top: `${i * 50}%` }}>
-                <span data-dot={i} className={`block size-[11px] rounded-full ring-2 ring-cream/40 ${i ? "bg-cream/30" : "scale-[1.4] bg-cream"}`} />
-                <span className="eyebrow ml-4 text-cream/70">{p.word}</span>
+                <span data-dot={i} className={`block size-[11px] rounded-full ring-2 ring-bone/40 ${i ? "bg-bone/30" : "scale-[1.4] bg-bone"}`} />
+                <span className="eyebrow ml-4 text-bone/70">{p.word}</span>
               </span>
             ))}
           </div>
@@ -175,12 +175,12 @@ export function Seasons() {
           </ul>
         </div>
 
-        <p className="eyebrow absolute right-6 bottom-3 text-[9px] text-cream/40 sm:right-12 lg:right-16">*Illustrative</p>
+        <p className="eyebrow absolute right-6 bottom-3 text-[9px] text-bone/40 sm:right-12 lg:right-16">*Illustrative</p>
 
         {/* mowing-stripe wipe from the navy panel above */}
         <div className="pointer-events-none absolute inset-0 flex" aria-hidden>
           {Array.from({ length: STRIPES }, (_, i) => (
-            <div key={i} data-wipe className="h-full flex-1 bg-night" />
+            <div key={i} data-wipe className="h-full flex-1 bg-bone" />
           ))}
         </div>
       </div>

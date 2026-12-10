@@ -27,9 +27,9 @@ export function Process() {
         gsap.fromTo(
           el,
           { backgroundColor: "#f2f6fa", color: "#0b1628" },
-          { backgroundColor: "#f4f1e6", color: "#0f2a1c", ease: "none", scrollTrigger: { trigger: el, start: "top 30%", end: "top -60%", scrub: true } },
+          { backgroundColor: "#f6f3f1", color: "#141011", ease: "none", scrollTrigger: { trigger: el, start: "top 30%", end: "top -60%", scrub: true } },
         );
-        gsap.fromTo(q("[data-drift] path"), { fill: "#f2f6fa" }, { fill: "#f4f1e6", ease: "none", scrollTrigger: { trigger: el, start: "top 30%", end: "top -60%", scrub: true } });
+        gsap.fromTo(q("[data-drift] path"), { fill: "#f2f6fa" }, { fill: "#f6f3f1", ease: "none", scrollTrigger: { trigger: el, start: "top 30%", end: "top -60%", scrub: true } });
         gsap.from(q("[data-flake]"), { y: -60, autoAlpha: 0, stagger: 0.05, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 70%" } });
         gsap.to(q("[data-flake]"), { y: 40, autoAlpha: 0, stagger: 0.03, ease: "none", scrollTrigger: { trigger: el, start: "top 20%", end: "top -40%", scrub: true } });
 
@@ -85,10 +85,10 @@ export function Process() {
           <div className="relative row-span-3">
             <svg viewBox="0 0 120 1200" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden>
               <path d={TRACK} fill="none" stroke="currentColor" strokeOpacity={0.22} strokeWidth={3} strokeDasharray="2 12" strokeLinecap="round" />
-              <path data-cut d={TRACK} pathLength={1} fill="none" stroke="#8fd14a" strokeWidth={14} strokeLinecap="round" strokeDasharray="1" strokeDashoffset="1" opacity={0.9} />
+              <path data-cut d={TRACK} pathLength={1} fill="none" stroke="#d21c24" strokeWidth={14} strokeLinecap="round" strokeDasharray="1" strokeDashoffset="1" opacity={0.9} />
               <path data-path d={TRACK} fill="none" stroke="none" />
             </svg>
-            <span data-rider className="absolute top-0 left-0 grid size-12 place-items-center rounded-full bg-forest text-lawn shadow-[0_10px_30px_-8px_rgba(0,0,0,.45)] sm:size-14">
+            <span data-rider className="absolute top-0 left-0 grid size-12 place-items-center rounded-full bg-coal text-flare shadow-[0_10px_30px_-8px_rgba(0,0,0,.45)] sm:size-14">
               <ServiceIcon name="mower" className="size-6" />
             </span>
           </div>

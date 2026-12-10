@@ -64,28 +64,28 @@ export function Loader() {
     <div ref={root} className="fixed inset-0 z-[100] overflow-hidden" role="status" aria-label={`Loading ${BIZ.name}`}>
       <div className="absolute inset-0 flex">
         {Array.from({ length: STRIPES }, (_, i) => (
-          <div key={i} data-stripe className={`h-full flex-1 ${i % 2 ? "bg-[#2f6a2a]" : "bg-[#3a7c33]"}`} />
+          <div key={i} data-stripe className={`h-full flex-1 ${i % 2 ? "bg-[#1b1516]" : "bg-[#231c1d]"}`} />
         ))}
       </div>
-      <div data-center className="absolute inset-0 grid place-items-center text-cream">
+      <div data-center className="absolute inset-0 grid place-items-center text-bone">
         <div className="flex w-[min(78vw,420px)] flex-col items-center">
           <Logo light preload className="mark-in mb-4 w-[min(60vw,260px)] drop-shadow-[0_10px_30px_rgba(0,0,0,.35)]" />
-          <p data-word className="line-mask text-sm tracking-tight text-cream/80">
+          <p data-word className="line-mask text-sm tracking-tight text-bone/80">
             <span className="block">Family-run in {BIZ.city}, {BIZ.state}</span>
           </p>
           <div data-meta className="mt-10 w-full">
-            <div className="eyebrow flex justify-between text-cream/60">
+            <div className="eyebrow flex justify-between text-bone/60">
               <span>Sharpening blades</span>
               <span>
-                <span data-count className="tabular-nums text-lawn">
+                <span data-count className="tabular-nums text-flare">
                   000
                 </span>
                 %
               </span>
             </div>
-            <div className="relative mt-3 h-px bg-cream/20">
-              <div data-bar className="absolute inset-0 origin-left bg-lawn" />
-              <div data-mower className="absolute -top-[22px] -translate-x-1/2 text-lawn">
+            <div className="relative mt-3 h-px bg-bone/20">
+              <div data-bar className="absolute inset-0 origin-left bg-red" />
+              <div data-mower className="absolute -top-[22px] -translate-x-1/2 text-flare">
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d="m3 4 6 9" />
                   <path d="M6 13h11.5a2.5 2.5 0 0 1 2.5 2.5v.5H6z" />

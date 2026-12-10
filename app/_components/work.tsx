@@ -76,7 +76,7 @@ export function Work() {
   );
 
   return (
-    <section ref={root} id="work" className="relative z-10 -mt-10 h-[340svh] rounded-t-[40px] bg-forest text-cream motion-reduce:h-auto" aria-labelledby="work-title">
+    <section ref={root} id="work" className="relative z-10 -mt-10 h-[340svh] rounded-t-[40px] bg-coal text-bone motion-reduce:h-auto" aria-labelledby="work-title">
       <div data-stage className="sticky top-0 h-svh min-h-[620px] overflow-hidden rounded-t-[40px] motion-reduce:static motion-reduce:h-auto">
         <div className="absolute inset-x-3 top-20 bottom-24 grid grid-cols-[1fr_1.5fr_1fr] grid-rows-[1fr_1.35fr_1fr] gap-2 sm:inset-x-10 sm:top-24 sm:gap-3 lg:inset-x-16 motion-reduce:relative motion-reduce:inset-auto motion-reduce:h-[90svh] motion-reduce:p-6">
           {ORDER.map((w, i) => {
@@ -86,7 +86,7 @@ export function Work() {
                 key={photo.src}
                 data-tile
                 {...(i === 4 ? { "data-centre": true } : {})}
-                className={`relative overflow-hidden rounded-[24px] bg-pine will-change-transform ${i === 4 ? "z-10" : ""}`}
+                className={`relative overflow-hidden rounded-[24px] bg-soot will-change-transform ${i === 4 ? "z-10" : ""}`}
               >
                 <Image src={photo.src} alt={photo.alt} fill sizes={i === 4 ? "100vw" : "(min-width: 1024px) 30vw, 40vw"} className="object-cover" />
               </figure>
@@ -96,7 +96,7 @@ export function Work() {
 
         {/* over the full-bleed photo at the start */}
         <div data-intro className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-end bg-gradient-to-t from-black/55 via-transparent to-transparent px-6 pb-16 sm:px-12 lg:px-16 motion-reduce:hidden">
-          <Eyebrow className="text-lawn">Our recent work</Eyebrow>
+          <Eyebrow className="text-bone/85">Our recent work</Eyebrow>
           <h2 id="work-title" className="display mt-4 max-w-[14ch] text-[clamp(3rem,8vw,8rem)]">
             Both seasons, all over the county.
           </h2>
@@ -104,10 +104,10 @@ export function Work() {
 
         {/* once the mosaic has formed */}
         <div data-outro className="absolute inset-x-0 bottom-6 z-20 flex flex-wrap items-center justify-center gap-3 px-6 motion-reduce:relative motion-reduce:pb-10">
-          <p className="rounded-full bg-black/40 px-5 py-3 text-sm text-cream backdrop-blur">Properties we&apos;ve been out on around {BIZ.region}.</p>
-          <a href={LINKS.facebook} target="_blank" rel="noreferrer" data-magnetic className="group inline-flex h-12 items-center gap-2 rounded-full bg-lawn pr-1.5 pl-5 text-sm font-medium text-forest">
+          <p className="rounded-full bg-black/40 px-5 py-3 text-sm text-bone backdrop-blur">Properties we&apos;ve been out on around {BIZ.region}.</p>
+          <a href={LINKS.facebook} target="_blank" rel="noreferrer" data-magnetic className="group inline-flex h-12 items-center gap-2 rounded-full bg-red pr-1.5 pl-5 text-sm font-medium text-bone">
             <Facebook className="size-4" /> More on Facebook
-            <span className="grid size-9 place-items-center rounded-full bg-forest text-lawn transition-transform duration-500 group-hover:rotate-45">
+            <span className="grid size-9 place-items-center rounded-full bg-coal text-flare transition-transform duration-500 group-hover:rotate-45">
               <ArrowUpRight className="size-4" />
             </span>
           </a>

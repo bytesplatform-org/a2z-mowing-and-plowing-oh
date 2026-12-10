@@ -33,9 +33,9 @@ export const LEAD_FORM = {
 
 export const NAV = [
   { label: "Services", href: "#services" },
-  { label: "Seasons", href: "#seasons" },
-  { label: "Our work", href: "#work" },
   { label: "Service area", href: "#area" },
+  { label: "About", href: "#about" },
+  { label: "Our work", href: "#work" },
   { label: "FAQ", href: "#faq" },
 ] as const;
 
