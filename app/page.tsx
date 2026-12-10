@@ -11,17 +11,15 @@ import { Seasons } from "./_components/seasons";
 import { Services } from "./_components/services";
 import { Statement } from "./_components/statement";
 import { Work } from "./_components/work";
-import { WorldCanvas } from "./_components/world-canvas";
 
 /**
- * One 3D world sits fixed behind the page. Hero and Seasons are transparent
- * windows onto it; every other section is an opaque panel that slides over.
+ * Hero and Seasons are sticky photo stages; every other section is an opaque
+ * panel that slides over the one before it.
  */
 export default function Home() {
   return (
     <>
       <Loader />
-      <WorldCanvas />
       <Nav />
       <main className="relative z-10">
         <Hero />

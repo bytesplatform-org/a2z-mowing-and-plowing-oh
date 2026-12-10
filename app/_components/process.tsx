@@ -9,8 +9,8 @@ import { CTA, Eyebrow, ServiceIcon } from "./ui";
 const TRACK = "M60 0 C 60 120, 104 160, 104 260 S 16 380, 16 520 S 104 660, 104 800 S 60 1000, 60 1200";
 
 /**
- * Rises over the winter night with a snowdrift for a top edge, then "melts"
- * from snow-white to cream as you read it. A mower drives the track between
+ * Rises over the winter photo as a snow-white panel, then "melts" from
+ * snow-white to warm white as you read it. A mower drives the track between
  * the three steps, leaving a cut stripe behind it.
  */
 export function Process() {
@@ -22,16 +22,13 @@ export function Process() {
       const q = gsap.utils.selector(el);
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        // snowdrift edge swells as it comes up, then the snow melts to cream
-        gsap.fromTo(q("[data-drift]"), { scaleY: 0.3 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 40%", scrub: true } });
+        // corners ease in as it comes up, then the snow melts to warm white
+        gsap.fromTo(el, { borderTopLeftRadius: 80, borderTopRightRadius: 80 }, { borderTopLeftRadius: 40, borderTopRightRadius: 40, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 30%", scrub: true } });
         gsap.fromTo(
           el,
           { backgroundColor: "#f2f6fa", color: "#0b1628" },
           { backgroundColor: "#f6f3f1", color: "#141011", ease: "none", scrollTrigger: { trigger: el, start: "top 30%", end: "top -60%", scrub: true } },
         );
-        gsap.fromTo(q("[data-drift] path"), { fill: "#f2f6fa" }, { fill: "#f6f3f1", ease: "none", scrollTrigger: { trigger: el, start: "top 30%", end: "top -60%", scrub: true } });
-        gsap.from(q("[data-flake]"), { y: -60, autoAlpha: 0, stagger: 0.05, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 70%" } });
-        gsap.to(q("[data-flake]"), { y: 40, autoAlpha: 0, stagger: 0.03, ease: "none", scrollTrigger: { trigger: el, start: "top 20%", end: "top -40%", scrub: true } });
 
         const steps = q("[data-steps]")[0];
         const run = { trigger: steps, start: "top 70%", end: "bottom 70%", scrub: 0.6 };
@@ -53,17 +50,7 @@ export function Process() {
   );
 
   return (
-    <section ref={root} id="process" className="relative z-10 -mt-[100svh] bg-snow pb-28 text-night" aria-labelledby="process-title">
-      {/* snowdrift top edge */}
-      <svg data-drift viewBox="0 0 1440 160" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] h-[90px] w-full origin-bottom sm:h-[150px]" aria-hidden>
-        <path
-          d="M0 160V96c60-34 130-58 210-40s120 52 210 46 130-70 230-74 150 52 250 58 140-44 230-60 170 10 310 46v94z"
-          fill="#f2f6fa"
-        />
-      </svg>
-      {Array.from({ length: 10 }, (_, i) => (
-        <span key={i} data-flake className="absolute top-10 size-2 rounded-full bg-[#b9cbe0]" style={{ left: `${6 + ((i * 41) % 88)}%`, top: `${40 + ((i * 23) % 90)}px` }} aria-hidden />
-      ))}
+    <section ref={root} id="process" className="relative z-10 -mt-[100svh] rounded-t-[40px] bg-snow pb-28 text-night" aria-labelledby="process-title">
 
       <div className="relative grid gap-14 px-6 pt-20 sm:px-12 lg:grid-cols-[1fr_1.15fr] lg:px-16 lg:pt-28">
         <div className="lg:sticky lg:top-28 lg:self-start">

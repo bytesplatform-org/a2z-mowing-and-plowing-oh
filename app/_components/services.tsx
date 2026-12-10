@@ -69,7 +69,11 @@ export function Services() {
           scrollTrigger: { trigger: el, start: "top 85%", end: "top 25%", scrub: true },
         });
 
-        const skew = gsap.quickTo(cards, "skewX", { duration: 0.6, ease: "power3" });
+        // every panel in the run leans with scroll speed, the snow card included
+        const panels = [...cards, divider];
+        const skew = gsap.quickTo(panels, "skewX", { duration: 0.6, ease: "power3" });
+        // onUpdate stops firing when scrolling stops, so settle back upright
+        const settle = gsap.delayedCall(0.12, () => skew(0)).pause();
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
@@ -82,14 +86,21 @@ export function Services() {
             onUpdate: (self) => {
               setHalf(self.progress > turn() ? "winter" : "summer");
               skew(gsap.utils.clamp(-5, 5, self.getVelocity() / -400));
+              settle.restart(true);
             },
+            onLeave: () => skew(0),
+            onLeaveBack: () => skew(0),
           },
         });
         tlRef.current = tl;
         tl.to(track, { x: () => -dist(), duration: 1 }, 0).fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
 
-        // each card swings in from the right as it enters the screen
-        cards.forEach((card) => {
+        // panels that start off-screen swing in from the right as they enter;
+        // the ones already in view when the section arrives stay flat
+        panels.forEach((card) => {
+          const art = card.querySelector("[data-art]");
+          if (art) gsap.fromTo(art, { xPercent: 9 }, { xPercent: -9, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tl, start: "left right", end: "right left", scrub: true } });
+          if (card.offsetLeft < window.innerWidth * 0.92) return;
           gsap.fromTo(
             card,
             { rotateY: -28, rotateZ: 3, y: 40, opacity: 0.35, transformOrigin: "0% 50%" },
@@ -102,8 +113,6 @@ export function Services() {
               scrollTrigger: { trigger: card, containerAnimation: tl, start: "left 100%", end: "left 55%", scrub: true },
             },
           );
-          const art = card.querySelector("[data-art]");
-          if (art) gsap.fromTo(art, { xPercent: 9 }, { xPercent: -9, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tl, start: "left right", end: "right left", scrub: true } });
         });
 
         gsap.from(divider.querySelectorAll("[data-flake]"), {
@@ -116,6 +125,7 @@ export function Services() {
         });
 
         return () => {
+          settle.kill();
           tlRef.current = null;
         };
       });

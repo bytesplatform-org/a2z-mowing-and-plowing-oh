@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { gsap, useGSAP, MQ } from "./gsap";
 import { setScrollLocked } from "./smooth-scroll";
 import { finishIntro } from "../_lib/intro";
-import { world } from "../_world/store";
 import { BIZ } from "../_lib/site";
 import { Logo } from "./ui";
 
@@ -23,7 +22,6 @@ export function Loader() {
   useGSAP(
     () => {
       if (window.matchMedia(MQ.reduce).matches) {
-        world.grow = 1;
         finishIntro();
         setGone(true);
         return;
@@ -51,7 +49,7 @@ export function Loader() {
           },
           "<0.05",
         )
-        .to(world, { grow: 1, duration: 2.6, ease: "power2.out" }, "<0.2")
+        .to({}, { duration: 2.6 }, "<0.2")
         .add(() => setScrollLocked(false), "<0.9")
         .add(() => setGone(true), "<0.5");
     },

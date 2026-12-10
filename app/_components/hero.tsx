@@ -2,19 +2,25 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { gsap, useGSAP, ScrollTrigger, MQ } from "./gsap";
+import { gsap, useGSAP, MQ } from "./gsap";
 import { afterIntro } from "../_lib/intro";
-import { world, setWindow } from "../_world/store";
 import { BIZ, LINKS, PHOTOS } from "../_lib/site";
 import { ArrowUpRight, CTA, ServiceIcon } from "./ui";
+import { StripeReveal, bandClip } from "./stripe-reveal";
 
 const BADGE = "A TO Z · MOWING · PLOWING · ALL YEAR · ";
+const BANDS = 10;
+// where the mowing passes sit on the scrubbed timeline (0..1)
+const PASS_AT = 0.3;
+const PASS_GAP = 0.05;
+const PASS_LEN = 0.12;
 
 /**
- * The hero is a 360svh-tall window onto the world:
- *  - 0 → 160svh  copy lifts away, the cream frame opens to full bleed, the
- *                camera cranes overhead and the mower cuts the lawn
- *  - 160 → 260svh the next panel slides up over the finished lawn
+ * The hero is a 360svh-tall sticky stage built from the crew's own photos:
+ *  - 0 → 160svh  copy lifts away, the frame opens to full bleed and the camera
+ *                eases back off the wide shot, then the close-up is laid down
+ *                over it in ten alternating passes, like a mower striping a lawn
+ *  - 160 → 260svh the services panel slides up over the finished lawn
  */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -24,14 +30,6 @@ export function Hero() {
       const el = root.current!;
       const q = gsap.utils.selector(el);
       const stripe = el.querySelector<HTMLElement>("[data-stripe-n]")!;
-
-      // render the world while the hero is actually uncovered
-      const win = ScrollTrigger.create({
-        trigger: el,
-        start: "top bottom",
-        end: () => `+=${window.innerHeight * 3.6}`,
-        onToggle: (self) => setWindow("hero", self.isActive),
-      });
 
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
@@ -55,7 +53,8 @@ export function Hero() {
           defaults: { ease: "none" },
           // the counter follows the scrubbed timeline, not the raw scroll position
           onUpdate: () => {
-            stripe.textContent = String(Math.min(10, Math.max(1, Math.ceil(world.mow * 10)))).padStart(2, "0");
+            const passes = Math.floor((tl.time() - PASS_AT) / PASS_GAP) + 1;
+            stripe.textContent = String(Math.min(BANDS, Math.max(1, passes))).padStart(2, "0");
           },
           scrollTrigger: {
             trigger: el,
@@ -70,12 +69,22 @@ export function Hero() {
         tl.to(q("[data-copy]"), { y: -120, autoAlpha: 0, duration: 0.16 }, 0)
           .to(q("[data-card]"), { y: 120, autoAlpha: 0, duration: 0.14, stagger: 0.02 }, 0)
           .to(q("[data-hint]"), { autoAlpha: 0, duration: 0.05 }, 0)
+          .to(q("[data-copyshade]"), { opacity: 0.35, duration: 0.2 }, 0)
           .to(q("[data-frame]"), { "--inset": "0px", "--radius": "0px", duration: 0.2 }, 0)
-          .to(world, { cam: 1, duration: 0.55, ease: "power1.inOut" }, 0.04)
-          .to(world, { mow: 1, duration: 0.78 }, 0.2)
+          .fromTo(q("[data-base]"), { scale: 1.14 }, { scale: 1, duration: 0.6, ease: "power1.inOut" }, 0)
+          .to(q("[data-shade]"), { opacity: 1, duration: 0.25 }, 0.05)
+          .fromTo(q("[data-reveal] [data-zoom]"), { scale: 1.12 }, { scale: 1, duration: 0.7, ease: "power1.out" }, PASS_AT)
           .fromTo(q("[data-cap] [data-cap-line] > span"), { yPercent: 110 }, { yPercent: 0, duration: 0.1, stagger: 0.03 }, 0.28)
           .fromTo(q("[data-cap-meta]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, 0.34)
           .to(q("[data-cap]"), { autoAlpha: 0, y: -40, duration: 0.08 }, 0.92);
+        q("[data-reveal] [data-band]").forEach((band, i) => {
+          tl.fromTo(
+            band,
+            { clipPath: bandClip(i, BANDS, false) },
+            { clipPath: bandClip(i, BANDS, true), duration: PASS_LEN, ease: "power2.inOut", immediateRender: false },
+            PASS_AT + i * PASS_GAP,
+          );
+        });
 
         // the next panel sliding over dims the lawn a little
         gsap.to(q("[data-dim]"), {
@@ -88,15 +97,8 @@ export function Hero() {
       });
 
       mm.add(MQ.reduce, () => {
-        world.cam = 0;
-        world.mow = 1;
         gsap.set(q("[data-frame]"), { "--inset": "12px", "--radius": "32px" });
       });
-
-      return () => {
-        win.kill();
-        setWindow("hero", false);
-      };
     },
     { scope: root },
   );
@@ -104,9 +106,19 @@ export function Hero() {
   return (
     <section ref={root} id="top" className="relative h-[360svh]" aria-label="Welcome">
       <div className="sticky top-0 h-svh min-h-[600px] overflow-hidden [perspective:1400px]">
-        {/* soft shade so copy reads over sky and grass */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_70%_at_0%_20%,rgba(246,239,214,.75),transparent_60%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/35 to-transparent" />
+        {/* the wide shot, then the close-up striped over it */}
+        <div data-base className="absolute inset-0">
+          <Image src={PHOTOS.mowerStripes.src} alt={PHOTOS.mowerStripes.alt} fill preload sizes="100vw" className="object-cover object-[46%_62%]" />
+        </div>
+        <div data-shade className="pointer-events-none absolute inset-0 bg-black/20 opacity-0" />
+        <div data-reveal className="absolute inset-0 motion-reduce:hidden">
+          <StripeReveal photo={PHOTOS.houseStripes} bands={BANDS} position="50% 64%" />
+        </div>
+
+        {/* shade so copy reads over the photo */}
+        <div data-copyshade className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(12,8,9,.78),rgba(12,8,9,.42)_42%,transparent_72%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/35 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
         <div data-dim className="pointer-events-none absolute inset-0 bg-coal opacity-0" />
 
         {/* cream frame: a rounded window cut out of the page with a giant shadow */}
@@ -116,18 +128,18 @@ export function Hero() {
         />
 
         <div data-copy className="absolute inset-x-0 top-[17%] z-20 px-6 sm:top-[19%] sm:px-12 lg:px-16">
-          <p data-rise className="eyebrow mb-5 inline-flex items-center gap-2 rounded-full bg-paper/70 px-3 py-1.5 text-coal backdrop-blur">
+          <p data-rise className="eyebrow mb-5 inline-flex items-center gap-2 rounded-full bg-black/35 px-3 py-1.5 text-bone ring-1 ring-white/15 backdrop-blur">
             <span className="size-1.5 rounded-full bg-red" />
             Family-run · {BIZ.city}, {BIZ.state}
           </p>
-          <h1 className="display text-[clamp(3.4rem,8.6vw,9rem)] text-coal">
+          <h1 className="display text-[clamp(3.4rem,8.6vw,9rem)] text-bone drop-shadow-[0_6px_40px_rgba(0,0,0,.25)]">
             <span data-line className="line-mask block">
               <span className="block">Every season,</span>
             </span>
             <span data-line className="line-mask flex items-center gap-[0.18em]">
               <span className="block">handled.</span>
               <span data-rise className="relative hidden size-[0.78em] shrink-0 sm:block">
-                <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 size-full text-coal" aria-hidden>
+                <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 size-full text-bone" aria-hidden>
                   <defs>
                     <path id="badge-circle" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" />
                   </defs>
@@ -141,17 +153,17 @@ export function Hero() {
               </span>
             </span>
           </h1>
-          <p data-rise className="mt-6 max-w-[30rem] text-[17px] leading-snug text-coal/80">
+          <p data-rise className="mt-6 max-w-[30rem] text-[17px] leading-snug text-bone/85">
             Mowing all season, plowing all winter. Residential and commercial lawn care, mulch and landscaping, then snow plowing and salting for homes and businesses across {BIZ.region}.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <span data-rise>
-              <CTA href="#quote" variant="dark">
+              <CTA href="#quote" variant="lawn">
                 Get a free quote
               </CTA>
             </span>
             <span data-rise>
-              <CTA href={LINKS.phone} variant="cream" icon={false} className="ring-1 ring-coal/15">
+              <CTA href={LINKS.phone} variant="glass" icon={false}>
                 {`Call ${BIZ.phone}`}
               </CTA>
             </span>
@@ -172,7 +184,7 @@ export function Hero() {
         {/* summer / winter cards */}
         <div className="absolute inset-x-5 bottom-6 z-20 grid gap-3 sm:inset-x-10 md:grid-cols-2 lg:right-auto lg:left-16 lg:w-[min(820px,60vw)]">
           {[
-            { season: "Spring → Fall", title: "Lawn & landscaping", body: "Mowing, trimming, edging, mulch beds and landscaping.", photo: PHOTOS.lawnMailbox, icon: "mower" as const },
+            { season: "Spring → Fall", title: "Lawn & landscaping", body: "Mowing, trimming, edging, mulch beds and landscaping.", photo: PHOTOS.stripesField, icon: "mower" as const },
             { season: "First snow → Thaw", title: "Snow & ice", body: "Plowing and salting for businesses and driveways.", photo: PHOTOS.truckSnowWide, icon: "plow" as const },
           ].map((c, i) => (
             <a
@@ -203,7 +215,7 @@ export function Hero() {
         </div>
 
         <div data-hint className="absolute right-10 bottom-8 z-20 hidden items-center gap-3 text-bone lg:flex">
-          <span className="eyebrow">Scroll to mow</span>
+          <span className="eyebrow">Scroll</span>
           <span className="relative h-10 w-[22px] rounded-full ring-1 ring-bone/60">
             <span className="absolute top-2 left-1/2 h-2 w-[2px] -translate-x-1/2 animate-bounce rounded-full bg-bone" />
           </span>

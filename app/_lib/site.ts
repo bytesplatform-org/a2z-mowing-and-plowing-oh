@@ -160,7 +160,7 @@ export const FAQ = [
 
 /** Photos for the "our work" mosaic, centre tile first. */
 export const WORK = [
-  PHOTOS.mowerStripes,
+  PHOTOS.lawnMailbox,
   PHOTOS.commercialLawn,
   PHOTOS.plowLot,
   PHOTOS.deckLandscaping,

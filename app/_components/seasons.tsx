@@ -1,12 +1,17 @@
 "use client";
 
-import { useRef } from "react";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { gsap, useGSAP, MQ } from "./gsap";
-import { world } from "../_world/store";
-import { useWorldWindow } from "./world-canvas";
+import { PHOTOS } from "../_lib/site";
 import { Check, Eyebrow, Flake, Leaf, Sun } from "./ui";
+import { StripeReveal, bandClip } from "./stripe-reveal";
 
-const STRIPES = 9;
+const BANDS = 9;
+// season changes on the scrubbed timeline (0..1)
+const TURNS = [0.22, 0.42];
+const BAND_GAP = 0.012;
+const BAND_LEN = 0.05;
 
 const PHASES = [
   { word: "Summer", color: "text-flare", Icon: Sun, title: "Cut, trimmed and edged.", body: "Weekly and biweekly mowing for homes and businesses, finished with trimming and hard edging every visit." },
@@ -16,60 +21,113 @@ const PHASES = [
 
 const CHECKS = ["Lot & drive aisles pushed", "City-plow bank cleared", "Salt down for the refreeze"];
 
+/** Light snowfall over the winter photo. Only animates while it can be seen. */
+function Snow({ active }: { active: React.RefObject<boolean> }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const cv = ref.current!;
+    const ctx = cv.getContext("2d")!;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let w = 0, h = 0, raf = 0, last = 0;
+    const flakes = Array.from({ length: 170 }, () => ({ x: Math.random(), y: Math.random(), r: 0.5 + Math.random() ** 2 * 2.2, v: 0.03 + Math.random() * 0.06, p: Math.random() * 6.28 }));
+    const size = () => {
+      const d = Math.min(2, window.devicePixelRatio || 1);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * d; cv.height = h * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    const frame = (t: number) => {
+      raf = requestAnimationFrame(frame);
+      if (!active.current) { last = t; return; }
+      const dt = Math.min(0.05, (t - last) / 1000 || 0);
+      last = t;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,.85)";
+      for (const f of flakes) {
+        f.y += f.v * dt * (0.6 + f.r * 0.35);
+        f.p += dt * 0.8;
+        if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+        const x = (f.x + Math.sin(f.p) * 0.006) * w;
+        ctx.globalAlpha = 0.35 + f.r * 0.25;
+        ctx.beginPath();
+        ctx.arc(x, f.y * h, f.r, 0, 6.283);
+        ctx.fill();
+      }
+    };
+    size();
+    window.addEventListener("resize", size);
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); };
+  }, [active]);
+  return <canvas ref={ref} className="pointer-events-none absolute inset-0 size-full" aria-hidden />;
+}
+
 /**
- * A long window onto the world. The about panel above splits into mowing
- * stripes to reveal the lawn again; the camera swings down the driveway and
- * the year turns: summer, an autumn sunset with leaves, then a winter night
- * where the plow truck comes down the drive with its strobe going.
+ * The year in three of the crew's own photos. The stage opens out of the
+ * about panel, then each season is laid over the last in mowing passes while
+ * the camera eases in: a striped summer lawn, the mowers out in the fall, and
+ * the plow truck pushing snow, with snow falling over it.
  */
 export function Seasons() {
   const root = useRef<HTMLElement>(null);
-  useWorldWindow("seasons", root);
+  const snowing = useRef(false);
 
   useGSAP(
     () => {
       const el = root.current!;
       const q = gsap.utils.selector(el);
       const temp = el.querySelector<HTMLElement>("[data-temp]")!;
-      const mid = (STRIPES - 1) / 2;
 
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        // the about panel above splits into stripes as this section arrives
+        // the stage opens out of the about panel as this section arrives
         gsap.fromTo(
-          q("[data-wipe]"),
-          { yPercent: 0 },
-          {
-            yPercent: (i) => (i % 2 ? 101 : -101),
-            ease: "power2.inOut",
-            stagger: (i) => Math.abs(i - mid) * 0.04,
-            scrollTrigger: { trigger: el, start: "top 85%", end: "top top", scrub: true },
-          },
+          q("[data-stage]"),
+          { clipPath: "inset(8% 4% 0% 4% round 40px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power1.out", scrollTrigger: { trigger: el, start: "top bottom", end: "top top", scrub: true } },
         );
+        gsap.fromTo(q("[data-photo='0'] [data-zoom]"), { scale: 1.25 }, { scale: 1.12, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top top", scrub: true } });
 
         const tl = gsap.timeline({
           defaults: { ease: "none" },
+          // driven by the scrubbed timeline, so it catches up after fast scrolls
+          onUpdate: () => {
+            // 84°F in July down to 19°F on a January night (decorative)
+            const s = gsap.utils.clamp(0, 1, (tl.time() - 0.1) / 0.52);
+            const t = s < 0.45 ? 84 - (s / 0.45) * 26 : 58 - ((s - 0.45) / 0.55) * 39;
+            temp.textContent = String(Math.round(t));
+            snowing.current = tl.time() > TURNS[1];
+          },
           scrollTrigger: {
             trigger: el,
             start: "top top",
             end: () => `+=${window.innerHeight * 3.2}`,
             scrub: 0.7,
-            onUpdate: () => {
-              // 84°F in July down to 19°F on a January night (decorative)
-              const s = world.season;
-              const t = s < 0.45 ? 84 - (s / 0.45) * 26 : 58 - ((s - 0.45) / 0.55) * 39;
-              temp.textContent = String(Math.round(t));
+            onToggle: (self) => {
+              if (!self.isActive) snowing.current = false;
             },
           },
         });
 
-        tl.fromTo(world, { cam: 1 }, { cam: 2, duration: 0.15, ease: "power1.inOut", immediateRender: false }, 0)
-          .fromTo(world, { season: 0 }, { season: 1, duration: 0.52, immediateRender: false }, 0.1)
-          .fromTo(world, { plow: 0 }, { plow: 1, duration: 0.34, immediateRender: false }, 0.64)
-          .from(q("[data-ui]"), { y: 60, autoAlpha: 0, duration: 0.06, stagger: 0.02 }, 0.02);
+        tl.to(q("[data-photo='0'] [data-zoom]"), { scale: 1, duration: 0.3 }, 0).from(q("[data-ui]"), { y: 60, autoAlpha: 0, duration: 0.06, stagger: 0.02 }, 0.02);
+
+        // each new season is laid down over the last, pass by pass, then eased in on
+        TURNS.forEach((at, t) => {
+          const layer = `[data-photo='${t + 1}']`;
+          q(`${layer} [data-band]`).forEach((band, i) => {
+            tl.fromTo(
+              band,
+              { clipPath: bandClip(i, BANDS, false) },
+              { clipPath: bandClip(i, BANDS, true), duration: BAND_LEN, ease: "power2.inOut", immediateRender: false },
+              at - 0.03 + i * BAND_GAP,
+            );
+          });
+          tl.fromTo(q(`${layer} [data-zoom]`), { scale: 1.16 }, { scale: 1, duration: t ? 0.5 : 0.24, immediateRender: false }, at - 0.03);
+        });
+        tl.fromTo(q("[data-snow]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, immediateRender: false }, TURNS[1] + 0.02);
 
         // season word wheel + copy swaps
-        [0.22, 0.42].forEach((at, i) => {
+        TURNS.forEach((at, i) => {
           tl.to(q("[data-wheel]"), { yPercent: (-100 / PHASES.length) * (i + 1), duration: 0.05, ease: "power2.inOut" }, at)
             .to(q(`[data-copy="${i}"]`), { autoAlpha: 0, y: -24, duration: 0.03 }, at)
             .fromTo(q(`[data-copy="${i + 1}"]`), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.04, immediateRender: false }, at + 0.02)
@@ -91,16 +149,31 @@ export function Seasons() {
       });
 
       mm.add(MQ.reduce, () => {
-        gsap.set(q("[data-wipe]"), { display: "none" });
+        gsap.set(q("[data-snow]"), { autoAlpha: 0 });
       });
     },
     { scope: root },
   );
 
   return (
-    <section ref={root} id="seasons" className="relative z-10 h-[520svh]" aria-labelledby="seasons-title">
-      <div className="sticky top-0 h-svh min-h-[600px] overflow-hidden text-bone">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(12,8,9,.55),transparent_55%),linear-gradient(0deg,rgba(12,8,9,.5),transparent_45%)]" />
+    <section ref={root} id="seasons" className="relative z-10 h-[520svh] bg-bone" aria-labelledby="seasons-title">
+      <div data-stage className="sticky top-0 h-svh min-h-[600px] overflow-hidden bg-coal text-bone">
+        <div data-photo="0" className="absolute inset-0">
+          <div data-zoom className="absolute inset-0">
+            <Image src={PHOTOS.curvedStripes.src} alt="" fill sizes="100vw" className="object-cover object-[50%_72%]" />
+          </div>
+        </div>
+        <div data-photo="1" className="absolute inset-0 motion-reduce:hidden">
+          <StripeReveal photo={PHOTOS.mowersAutumn} bands={BANDS} position="50% 62%" imgClassName="saturate-[1.08] sepia-[.12]" />
+        </div>
+        <div data-photo="2" className="absolute inset-0 motion-reduce:hidden">
+          <StripeReveal photo={PHOTOS.truckSnowWide} bands={BANDS} position="55% 60%" imgClassName="saturate-[.85] brightness-[.92]" />
+        </div>
+        <div data-snow className="invisible absolute inset-0 opacity-0">
+          <Snow active={snowing} />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(12,8,9,.7),rgba(12,8,9,.25)_50%,rgba(12,8,9,.35)),linear-gradient(0deg,rgba(12,8,9,.6),transparent_50%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/45 to-transparent" />
 
         <div className="absolute inset-x-0 top-24 px-6 sm:top-28 sm:px-12 lg:px-16">
           <Eyebrow className="text-bone/80">
@@ -177,12 +250,6 @@ export function Seasons() {
 
         <p className="eyebrow absolute right-6 bottom-3 text-[9px] text-bone/40 sm:right-12 lg:right-16">*Illustrative</p>
 
-        {/* mowing-stripe wipe from the navy panel above */}
-        <div className="pointer-events-none absolute inset-0 flex" aria-hidden>
-          {Array.from({ length: STRIPES }, (_, i) => (
-            <div key={i} data-wipe className="h-full flex-1 bg-bone" />
-          ))}
-        </div>
       </div>
     </section>
   );

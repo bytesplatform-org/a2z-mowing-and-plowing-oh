@@ -1,15 +1,15 @@
 "use client";
 
-import Script from "next/script";
 import { useRef, useState } from "react";
 import { gsap, useGSAP, MQ } from "./gsap";
-import { BIZ, LEAD_FORM, LINKS } from "../_lib/site";
+import { BIZ, LINKS } from "../_lib/site";
 import { Chat, Eyebrow, Facebook, Flake, Phone, ServiceIcon } from "./ui";
+import { QuoteForm } from "./quote-form";
 
 /**
  * Quote request. The panel is split between a mowed lawn and a winter night;
- * hovering the season chips swings the split. The form itself is the
- * client's existing LeadConnector form, so requests keep landing in their CRM.
+ * hovering the season chips swings the split. The form is native (see
+ * QuoteForm) rather than the old LeadConnector iframe, which trapped scrolling.
  */
 export function Quote() {
   const root = useRef<HTMLElement>(null);
@@ -100,30 +100,11 @@ export function Quote() {
             </ul>
           </div>
 
-          <div data-in className="overflow-hidden rounded-[30px] bg-paper p-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,.6)] sm:p-3">
-            <iframe
-              src={LEAD_FORM.src}
-              id={`inline-${LEAD_FORM.id}`}
-              title="Request a quote from A2Z Mowing and Plowing"
-              className="block w-full rounded-[22px] border-0"
-              style={{ height: LEAD_FORM.height }}
-              data-layout="{'id':'INLINE'}"
-              data-trigger-type="alwaysShow"
-              data-trigger-value=""
-              data-activation-type="alwaysActivated"
-              data-activation-value=""
-              data-deactivation-type="neverDeactivate"
-              data-deactivation-value=""
-              data-form-name={LEAD_FORM.name}
-              data-height={LEAD_FORM.height}
-              data-layout-iframe-id={`inline-${LEAD_FORM.id}`}
-              data-form-id={LEAD_FORM.id}
-            />
+          <div data-in>
+            <QuoteForm />
           </div>
         </div>
       </div>
-      {/* sizes the form iframe to its content */}
-      <Script src={LEAD_FORM.script} strategy="lazyOnload" />
     </section>
   );
 }
