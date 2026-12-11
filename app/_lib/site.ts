@@ -53,6 +53,7 @@ export const PHOTOS = {
   hillside: p("hillside-stripes", "Striped grass running up a steep hillside", 1012, 1800),
   stripesField: p("stripes-field", "Long striped field in front of a single-story building", 1012, 1800),
   mowersSlope: p("mowers-slope", "Two red mowers on a striped slope", 1012, 1800),
+  fallYard: p("fall-yard", "Red maple over a fenced backyard lawn covered in fallen leaves", 1800, 1200),
   mowersAutumn: p("mowers-autumn", "Two red zero-turn mowers on a walkway between duplexes in fall", 1013, 1800),
   commercialLawn: p("commercial-lawn", "Striped lawn in front of a commercial tire shop", 1013, 1800),
   commercialMowing: p("commercial-mowing", "Mowing the lawn beside a commercial building and parking lot", 1013, 1800),

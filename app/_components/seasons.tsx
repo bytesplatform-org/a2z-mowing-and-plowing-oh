@@ -164,7 +164,7 @@ export function Seasons() {
           </div>
         </div>
         <div data-photo="1" className="absolute inset-0 motion-reduce:hidden">
-          <StripeReveal photo={PHOTOS.mowersAutumn} bands={BANDS} position="50% 62%" imgClassName="saturate-[1.08] sepia-[.12]" />
+          <StripeReveal photo={PHOTOS.fallYard} bands={BANDS} position="60% 55%" />
         </div>
         <div data-photo="2" className="absolute inset-0 motion-reduce:hidden">
           <StripeReveal photo={PHOTOS.truckSnowWide} bands={BANDS} position="55% 60%" imgClassName="saturate-[.85] brightness-[.92]" />
